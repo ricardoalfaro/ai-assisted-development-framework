@@ -1,0 +1,14 @@
+# Claude Code local settings
+.claude/settings.local.json
+.claude/memory/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
