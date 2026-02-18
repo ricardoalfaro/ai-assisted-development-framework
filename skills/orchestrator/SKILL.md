@@ -1,0 +1,157 @@
+---
+name: orchestrator
+description: >
+  Route complex tasks to multi-agent orchestration patterns. Activate when a
+  task requires parallel investigation, sequential phase execution, or iterative
+  refinement. Helps decompose work, select agents, and synthesize results.
+---
+
+# Orchestrator
+
+Route tasks to the appropriate multi-agent coordination pattern and manage result synthesis.
+
+## When to Activate
+
+- Task requires multiple independent perspectives (e.g., analyze from different angles)
+- Task exceeds single-context capacity and needs decomposition
+- Task has sequential phase dependencies (e.g., research before implementation)
+- Task needs iterative refinement with validation cycles
+- User explicitly requests multi-agent coordination
+
+## Pattern Selection Guide
+
+Choose the pattern based on task characteristics:
+
+### Fan-Out (Parallel)
+
+```
+Primary ──┬──► Agent A ──┐
+          ├──► Agent B ──┼──► Synthesize
+          └──► Agent C ──┘
+```
+
+**Use when:** Tasks are independent and can run simultaneously.
+**Examples:** Review code from 3 perspectives, research codebase + docs + git history in parallel, check clarity + completeness of a spec simultaneously.
+**Key constraint:** All tasks must be independent -- no task depends on another's output.
+
+### Pipeline (Sequential)
+
+```
+Agent A ───► Agent B ───► Agent C
+(Research)   (Analyze)    (Apply)
+```
+
+**Use when:** Each step depends on the previous step's output.
+**Examples:** Research patterns → summarize findings → apply to implementation plan. Analyze codebase → identify gaps → draft spec for gaps.
+**Key constraint:** Each agent receives the previous agent's output as part of its input.
+
+### Iterative Refinement
+
+```
+Agent A ◄──► Agent B  (loop until satisfactory)
+(Draft)      (Validate)
+```
+
+**Use when:** Output needs validation and improvement cycles.
+**Examples:** Draft spec → check completeness → revise → re-check. Research → assess sufficiency → research more if gaps remain.
+**Key constraint:** Define a maximum iteration count (default: 3) and clear exit criteria.
+
+## Agent Directory
+
+Available agents by category. Use this directory to select agents for orchestration patterns.
+
+### Research Agents (haiku)
+
+| Agent | Purpose | Spawns From |
+|-------|---------|-------------|
+| `repo-analyst` | Analyze codebase structure, patterns, conventions | `agents/research/repo-analyst/` |
+| `best-practices-researcher` | Find implementation patterns in existing code | `agents/research/best-practices-researcher/` |
+| `framework-docs-researcher` | Look up framework and library documentation | `agents/research/framework-docs-researcher/` |
+| `git-history-analyzer` | Understand how code evolved over time | `agents/research/git-history-analyzer/` |
+
+### Orchestration Agents (haiku)
+
+| Agent | Purpose | Spawns From |
+|-------|---------|-------------|
+| `fan-out-coordinator` | Run independent tasks in parallel, synthesize | `agents/orchestration/fan-out-coordinator/` |
+| `pipeline-orchestrator` | Chain sequential phases with pass-through | `agents/orchestration/pipeline-orchestrator/` |
+| `iterative-retriever` | Refine output through validation loops | `agents/orchestration/iterative-retriever/` |
+
+### Specification Agents (haiku)
+
+| Agent | Purpose | Spawns From |
+|-------|---------|-------------|
+| `clarity-checker` | Flag ambiguous or vague language | `agents/specification/clarity-checker/` |
+| `completeness-auditor` | Check document coverage and missing elements | `agents/specification/completeness-auditor/` |
+
+### Agents Deferred to Later Layers
+
+- `knowledge-searcher` -- deferred to L3 (needs `knowledge/` directory)
+- `consistency-validator`, `testability-reviewer` -- deferred to L4 (need `/specify` workflow)
+- 9 review agents -- deferred to L4 (need `/review` command)
+
+## Context Passing Protocol
+
+When spawning agents, follow these guidelines to manage context effectively:
+
+### What to Include in the Agent Prompt
+
+- **Task description:** Clear, specific statement of what to do
+- **Scope boundaries:** What to look at and what to ignore
+- **File paths:** Specific paths relevant to the task (not entire directories)
+- **Output format:** Reference the agent's Output Contract
+
+### What Agents Read Themselves
+
+- Codebase files (agents have their own context and can read files directly)
+- Git history (agents can run git commands)
+- Framework documentation (agents can search and read docs)
+
+### What NOT to Include
+
+- Entire file contents (let agents read what they need)
+- Conversation history from the parent context
+- Output from unrelated agents (only pass what is relevant)
+- Redundant context that the agent can discover itself
+
+## Result Synthesis
+
+How to combine outputs from multiple agents:
+
+### Concatenation
+
+Simple combination when results are complementary and non-overlapping.
+**Use for:** Fan-out patterns where each agent covers a different area.
+
+### Judgment Synthesis
+
+Weigh and reconcile when agents may have conflicting findings.
+**Use for:** Review patterns where agents assess the same code from different angles.
+**Approach:** List agreements, list conflicts, provide resolution rationale.
+
+### Conflict Resolution
+
+When agents disagree, resolve based on priority:
+1. Security findings take precedence over performance findings
+2. Spec compliance takes precedence over style preferences
+3. Constitutional article violations are non-negotiable
+4. When priorities are equal, present both views to the user
+
+## L1 Integration
+
+### Pre-Spawn Context Check
+
+Before spawning agents, consider context budget:
+- Spawned agents run in **isolated contexts** -- they do not consume the parent's token budget
+- Agent **results re-enter the parent context** -- each result costs tokens in the parent
+- A fan-out of 5 agents returning ~2,000 tokens each = ~10,000 tokens added to parent
+- If parent context is above 60%, warn before large fan-outs
+- Prefer concise, structured agent outputs over verbose narratives
+
+### Model Selection
+
+Follow `.claude/rules/model-selection.md`:
+- **Default:** haiku for all spawned agents
+- **Escalate to sonnet:** if haiku output quality is insufficient for the task
+- **Reserve opus:** for security analysis or architecturally complex reasoning
+- Never use opus for simple research or exploration tasks

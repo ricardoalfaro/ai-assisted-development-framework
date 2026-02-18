@@ -4,9 +4,9 @@
 
 This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development Framework** -- a structured system that transforms AI assistants from stateless tools into compounding engineering systems.
 
-- **Current state:** Layer 1 (Context Management) implemented
+- **Current state:** Layers 1-2 (Context Management, Orchestration) implemented
 - **Full framework:** See `AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
-- **Plugin version:** 0.1.0
+- **Plugin version:** 0.2.0
 
 ## Architecture
 
@@ -19,7 +19,7 @@ The framework is organized into 7 layers, each building on the one below:
 | L5 | Integration | Connect to external tools/services |
 | L4 | Execution | Govern how work gets done |
 | L3 | Memory | Persist state across sessions |
-| L2 | Orchestration | Coordinate multiple agents/tasks |
+| **L2** | **Orchestration** | **Coordinate multiple agents/tasks (active)** |
 | **L1** | **Context** | **Manage what the AI knows (active)** |
 
 ## Available Skills & Commands
@@ -27,14 +27,32 @@ The framework is organized into 7 layers, each building on the one below:
 | Name | Type | Description |
 |------|------|-------------|
 | `context-manager` | Skill | Monitor and optimize context window utilization |
+| `orchestrator` | Skill | Route tasks to fan-out, pipeline, or iterative patterns |
 
-> Commands will be added as layers 2-7 are built.
+> Commands will be added as layers 3-7 are built.
+
+## Available Agents
+
+| Category | Agent | Purpose |
+|----------|-------|---------|
+| Research | `repo-analyst` | Analyze codebase structure and patterns |
+| Research | `best-practices-researcher` | Find implementation patterns in codebase |
+| Research | `framework-docs-researcher` | Look up framework documentation |
+| Research | `git-history-analyzer` | Understand code evolution over time |
+| Orchestration | `fan-out-coordinator` | Run independent tasks in parallel |
+| Orchestration | `pipeline-orchestrator` | Chain tasks in sequential phases |
+| Orchestration | `iterative-retriever` | Refine output through improvement loops |
+| Specification | `clarity-checker` | Flag ambiguous language in documents |
+| Specification | `completeness-auditor` | Check document coverage and completeness |
+
+> Additional agents (review, knowledge search) will be added in layers 3-4.
 
 ## Conventions
 
 - **File naming:** kebab-case for all files and directories
 - **Rules:** Always-active constraints in `.claude/rules/`
 - **Skills:** On-demand expertise in `skills/{skill-name}/SKILL.md`
+- **Agents:** Specialized sub-processes in `agents/{category}/{agent-name}/AGENT.md`
 - **Specifications:** Feature specs in `specs/` (future)
 - **Knowledge:** Captured learnings in `knowledge/` (future)
 - **Templates:** Output structures in `templates/` (future)
@@ -66,7 +84,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~75 lines
+- Keep this file under 200 lines -- currently at ~90 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file
