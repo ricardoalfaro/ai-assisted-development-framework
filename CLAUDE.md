@@ -4,9 +4,9 @@
 
 This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development Framework** -- a structured system that transforms AI assistants from stateless tools into compounding engineering systems.
 
-- **Current state:** Layers 1-2 (Context Management, Orchestration) implemented
+- **Current state:** Layers 1-3 (Context Management, Orchestration, Memory) implemented
 - **Full framework:** See `AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
-- **Plugin version:** 0.2.0
+- **Plugin version:** 0.3.0
 
 ## Architecture
 
@@ -18,7 +18,7 @@ The framework is organized into 7 layers, each building on the one below:
 | L6 | Compounding | Learn from work, improve over time |
 | L5 | Integration | Connect to external tools/services |
 | L4 | Execution | Govern how work gets done |
-| L3 | Memory | Persist state across sessions |
+| **L3** | **Memory** | **Persist state across sessions (active)** |
 | **L2** | **Orchestration** | **Coordinate multiple agents/tasks (active)** |
 | **L1** | **Context** | **Manage what the AI knows (active)** |
 
@@ -28,8 +28,10 @@ The framework is organized into 7 layers, each building on the one below:
 |------|------|-------------|
 | `context-manager` | Skill | Monitor and optimize context window utilization |
 | `orchestrator` | Skill | Route tasks to fan-out, pipeline, or iterative patterns |
+| `session-memory` | Skill | Manage checkpoints, session state persistence |
+| `error-recovery` | Skill | Handle failures, rollback, retry strategies |
 
-> Commands will be added as layers 3-7 are built.
+> Commands (`/checkpoint`, `/rewind`, `/abort`) will be added in Layer 4.
 
 ## Available Agents
 
@@ -39,13 +41,14 @@ The framework is organized into 7 layers, each building on the one below:
 | Research | `best-practices-researcher` | Find implementation patterns in codebase |
 | Research | `framework-docs-researcher` | Look up framework documentation |
 | Research | `git-history-analyzer` | Understand code evolution over time |
+| Research | `knowledge-searcher` | Search knowledge base for past learnings |
 | Orchestration | `fan-out-coordinator` | Run independent tasks in parallel |
 | Orchestration | `pipeline-orchestrator` | Chain tasks in sequential phases |
 | Orchestration | `iterative-retriever` | Refine output through improvement loops |
 | Specification | `clarity-checker` | Flag ambiguous language in documents |
 | Specification | `completeness-auditor` | Check document coverage and completeness |
 
-> Additional agents (review, knowledge search) will be added in layers 3-4.
+> Additional agents (review, specification) will be added in Layer 4.
 
 ## Conventions
 
@@ -54,7 +57,9 @@ The framework is organized into 7 layers, each building on the one below:
 - **Skills:** On-demand expertise in `skills/{skill-name}/SKILL.md`
 - **Agents:** Specialized sub-processes in `agents/{category}/{agent-name}/AGENT.md`
 - **Specifications:** Feature specs in `specs/` (future)
-- **Knowledge:** Captured learnings in `knowledge/` (future)
+- **Hooks:** Event-triggered scripts in `.claude/hooks/`
+- **Knowledge:** Captured learnings in `knowledge/`
+- **Memory:** Local session state in `.claude/memory/` (gitignored)
 - **Templates:** Output structures in `templates/` (future)
 - **Appendix:** Reference materials in `appendix/`
 
@@ -84,7 +89,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~90 lines
+- Keep this file under 200 lines -- currently at ~100 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file

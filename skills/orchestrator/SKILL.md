@@ -68,6 +68,7 @@ Available agents by category. Use this directory to select agents for orchestrat
 | `best-practices-researcher` | Find implementation patterns in existing code | `agents/research/best-practices-researcher/` |
 | `framework-docs-researcher` | Look up framework and library documentation | `agents/research/framework-docs-researcher/` |
 | `git-history-analyzer` | Understand how code evolved over time | `agents/research/git-history-analyzer/` |
+| `knowledge-searcher` | Search knowledge base for past learnings | `agents/research/knowledge-searcher/` |
 
 ### Orchestration Agents (haiku)
 
@@ -84,11 +85,10 @@ Available agents by category. Use this directory to select agents for orchestrat
 | `clarity-checker` | Flag ambiguous or vague language | `agents/specification/clarity-checker/` |
 | `completeness-auditor` | Check document coverage and missing elements | `agents/specification/completeness-auditor/` |
 
-### Agents Deferred to Later Layers
+### Agents Deferred to Layer 4
 
-- `knowledge-searcher` -- deferred to L3 (needs `knowledge/` directory)
-- `consistency-validator`, `testability-reviewer` -- deferred to L4 (need `/specify` workflow)
-- 9 review agents -- deferred to L4 (need `/review` command)
+- `consistency-validator`, `testability-reviewer` -- need `/specify` workflow
+- 9 review agents -- need `/review` command
 
 ## Context Passing Protocol
 
@@ -155,3 +155,8 @@ Follow `.claude/rules/model-selection.md`:
 - **Escalate to sonnet:** if haiku output quality is insufficient for the task
 - **Reserve opus:** for security analysis or architecturally complex reasoning
 - Never use opus for simple research or exploration tasks
+
+### L3 Integration
+
+- **Error recovery:** When an orchestration pattern encounters a failure, the `error-recovery` skill provides recovery strategies. See `skills/error-recovery/SKILL.md` for fan-out, pipeline, and iterative failure handling guidance.
+- **Knowledge search:** The `knowledge-searcher` agent can be included in fan-out research patterns alongside other research agents to check for prior art before starting new work.

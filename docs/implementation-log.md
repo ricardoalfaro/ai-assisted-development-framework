@@ -356,3 +356,209 @@ Layer 2 provides the orchestration infrastructure. Future layers build on it:
 - **L5 Integration:** MCP connections to external tools
 - **L6 Compounding:** Knowledge capture, reflection, learning loops
 - **L7 Measurement:** Metrics, `/context-status` command, effectiveness tracking
+
+---
+
+## Layer 3: Memory & Persistence
+
+### Session Info
+
+- **Date:** 2026-02-18
+- **Framework version:** 1.0 (AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md)
+- **Plugin version:** 0.3.0
+- **Layer implemented:** L3 -- Memory & Persistence
+- **Builds on:** L1 (Context Management), L2 (Orchestration)
+
+---
+
+### Key Architectural Decision: Scope
+
+The framework defines 8 components for L3. After dependency analysis, 5 were built and 3 deferred.
+
+**Built now (5 components):**
+- 2 Skills -- session-memory (checkpoints, state management), error-recovery (failure handling, rollback)
+- 2 Hooks -- session-start-memory (load previous context), pre-compact-save (save state before compaction)
+- 1 Agent -- knowledge-searcher (deferred from L2, needs `knowledge/` directory)
+
+**Deferred (3 components):**
+- 3 commands to L4 (`/checkpoint`, `/rewind`, `/abort` -- commands are an L4 component type)
+- 1 hook to L6 (`session-end-persist` -- learning extraction is a Compounding concern)
+
+**Rationale:** Same principle as L2's "9 not 21" -- build what can be tested now. Skills are immediately invokable. Hooks fire on real system events. The agent can be spawned once the knowledge directory exists. Commands need L4's command infrastructure.
+
+---
+
+### Phase 0: Version Bump
+
+- Updated `.claude-plugin/plugin.json` version from `0.2.0` to `0.3.0`
+- Updated description to mention L3
+
+---
+
+### Phase 1: Directory Scaffolding
+
+- Created `.claude/memory/` structure (checkpoints/, session-summary.md, learnings/)
+- Created `knowledge/` structure (index.md, patterns/, fixes/, decisions/, anti-patterns/, expertise/)
+- Added `.gitkeep` files to empty knowledge subdirectories
+
+**Decisions:**
+- **Two-tier storage:** `.claude/memory/` is gitignored (local session state). `knowledge/` is committed (shared project knowledge). Different lifetimes and audiences require different git status.
+- **`.claude/memory/` already gitignored:** Line 3 of `.gitignore` already excludes `.claude/memory/`. No changes needed.
+- **Empty knowledge directories with `.gitkeep`:** Git does not track empty directories. `.gitkeep` files ensure the directory structure is preserved for the knowledge-searcher agent.
+- **`knowledge/index.md` as entry point:** The knowledge-searcher agent starts here. Empty for now -- L6's `/compound` workflow will populate it.
+
+---
+
+### Phase 2: Session Memory Skill
+
+- Created `skills/session-memory/` directory
+- Created `skills/session-memory/SKILL.md`
+
+**Decisions:**
+- **Skill (on-demand), not Rule (always-active):** Checkpoint logic is only needed when saving or restoring state. Loading it in every session wastes tokens.
+- **Checkpoint JSON schema documented in skill:** Hooks and future commands reference the same format. Single source of truth.
+- **Session summary format documented in skill:** Same rationale -- one format definition, used by hooks and the skill itself.
+- **Describe-only for restore:** Full checkpoint restore (reapplying file states) is deferred to L4's `/rewind` command. The skill describes checkpoint contents so users can manually resume.
+
+---
+
+### Phase 3: Error Recovery Skill
+
+- Created `skills/error-recovery/` directory
+- Created `skills/error-recovery/SKILL.md`
+
+**Decisions:**
+- **Skill (on-demand), not Rule (always-active):** Error recovery is needed only when failures occur. Loading recovery strategies in every session wastes tokens.
+- **Ordered recovery strategies:** Retry → Partial Rollback → Checkpoint Restore → Graceful Abort. Lightest recovery first, escalate as needed.
+- **Abort protocol defined explicitly:** This protocol is what the future `/abort` command (L4) will invoke. Defining it now in a skill means it is usable today without the command wrapper.
+- **L2 integration section:** References how each orchestration pattern handles failures, connecting error-recovery to fan-out, pipeline, and iterative patterns.
+
+---
+
+### Phase 4: Hook Scripts and Configuration
+
+- Created `.claude/settings.json` (new file, committed)
+- Created `.claude/hooks/` directory
+- Created `.claude/hooks/session-start.sh`
+- Created `.claude/hooks/pre-compact-save.sh`
+- Made both scripts executable (`chmod +x`)
+
+**Decisions:**
+- **`.claude/settings.json` for hook definitions:** Committed, project-wide. Hooks are project infrastructure, not local preferences. Coexists with `.claude/settings.local.json` (gitignored, local permissions).
+- **Empty matcher (`""`):** Matches all triggers for each event. Session state should be loaded on all starts (startup, resume, compact, clear) and saved before all compactions (auto, manual).
+- **Shell scripts in `.claude/hooks/`:** Follows the pattern of `.claude/rules/` -- Claude Code subdirectories for component types. Scripts are separate files (not inline in settings.json) for readability and testability.
+- **Python3 for JSON parsing:** Available on macOS by default. Avoids dependency on `jq`. Both scripts use python3's json module for reading stdin and writing output.
+- **`additionalContext` for session injection:** The session-start hook outputs JSON with `additionalContext` so Claude sees previous session state directly. More reliable than environment variables for injecting multi-line content.
+- **Thin checkpoints:** The pre-compact hook saves metadata (timestamp, session_id, trigger, generic state) rather than extracting full conversation content. The transcript path is available for reference. Full content extraction would be expensive and fragile.
+- **Safety `mkdir -p`:** Hook scripts create `.claude/memory/checkpoints/` if missing, as a safety net for first-run or fresh-clone scenarios.
+
+---
+
+### Phase 5: Knowledge Searcher Agent
+
+- Created `agents/research/knowledge-searcher/` directory
+- Created `agents/research/knowledge-searcher/AGENT.md`
+
+**Decisions:**
+- **Deferred from L2, built in L3:** L2 explicitly noted "needs `knowledge/` directory." L3 creates that directory, satisfying the dependency.
+- **5th research agent:** Completes the research agent set from the component inventory (repo-analyst, best-practices-researcher, framework-docs-researcher, git-history-analyzer, knowledge-searcher).
+- **Haiku tier:** Information retrieval, not deep reasoning. Follows the model-selection rule's default.
+- **Graceful empty handling:** The agent's output contract explicitly handles "no results" -- expected until L6 populates the knowledge base.
+- **Concise output target:** 50-120 lines. Summarize entries rather than reproducing full content. File paths included so the caller can read full entries if needed.
+
+---
+
+### Phase 6: Existing File Updates
+
+- Updated `CLAUDE.md`:
+  - Current state: "Layers 1-3"
+  - Plugin version: 0.3.0
+  - Architecture table: L3 marked active (bold)
+  - Skills table: added `session-memory`, `error-recovery`
+  - Agents table: added `knowledge-searcher` to Research
+  - Conventions: added Hooks, Knowledge, Memory entries
+  - Updated "Additional agents" note to reflect L4 only
+  - Updated commands note to list specific L4 commands
+  - Line count: ~95 lines (under 200 limit)
+
+- Updated `skills/orchestrator/SKILL.md`:
+  - Agent Directory: added `knowledge-searcher` to Research Agents table
+  - Agents Deferred: removed `knowledge-searcher` (no longer deferred), renamed section to "Agents Deferred to Layer 4"
+  - Added L3 Integration section: error-recovery for failure handling, knowledge-searcher in research fan-outs
+
+---
+
+### Phase 7: Documentation
+
+- Created `docs/layer3-memory-persistence.md`
+- Appended Layer 3 section to `docs/implementation-log.md` (this section)
+
+**Decisions:**
+- **L3 explanation document follows L1/L2 structure:** Same section pattern (Why It Matters, What Must Be Considered, How Implemented, Why These Components). Consistency across layers.
+- **Added "Memory vs Knowledge" section:** Unique to L3. The two-tier distinction (local/gitignored vs committed/shared) is a fundamental architectural choice that needs explicit documentation.
+- **Added "What the Hooks Do" section:** Unique to L3. Hooks are a new component type. Their concrete behavior needs clear documentation since they are shell scripts, not markdown files.
+
+---
+
+### Verification
+
+- [x] 14 new files created in correct locations (+ 5 .gitkeep = 19 total new)
+- [x] `.claude-plugin/plugin.json` -- version 0.3.0
+- [x] `CLAUDE.md` -- under 200 lines (~95 lines)
+- [x] `.claude/settings.json` -- valid JSON with hook definitions
+- [x] `.claude/hooks/session-start.sh` -- executable
+- [x] `.claude/hooks/pre-compact-save.sh` -- executable
+- [x] `skills/session-memory/SKILL.md` -- valid YAML frontmatter
+- [x] `skills/error-recovery/SKILL.md` -- valid YAML frontmatter
+- [x] `agents/research/knowledge-searcher/AGENT.md` -- valid YAML frontmatter
+- [x] `knowledge/index.md` -- exists as entry point
+- [x] `knowledge/` subdirectories have `.gitkeep` files
+- [x] `.claude/memory/` is gitignored
+- [x] `skills/orchestrator/SKILL.md` -- updated with knowledge-searcher and L3 integration
+- [x] `docs/layer3-memory-persistence.md` -- L3 explanation
+- [x] `docs/implementation-log.md` -- L3 section appended
+- [x] 4 existing files updated (plugin.json, CLAUDE.md, orchestrator SKILL.md, implementation-log.md)
+
+### Final Directory Structure (new files only)
+
+```
+ai-assisted-development-framework/
+├── .claude/
+│   ├── hooks/
+│   │   ├── session-start.sh              # Hook: load previous session (Phase 4)
+│   │   └── pre-compact-save.sh           # Hook: save state before compaction (Phase 4)
+│   ├── memory/                           # (gitignored - local state)
+│   │   ├── checkpoints/                  # Checkpoint JSON files (Phase 1)
+│   │   ├── session-summary.md            # Current session state (Phase 1)
+│   │   └── learnings/                    # Session learning staging area (Phase 1)
+│   └── settings.json                     # Hook definitions (Phase 4)
+├── knowledge/
+│   ├── index.md                          # Knowledge base entry point (Phase 1)
+│   ├── patterns/.gitkeep                 # (Phase 1)
+│   ├── fixes/.gitkeep                    # (Phase 1)
+│   ├── decisions/.gitkeep                # (Phase 1)
+│   ├── anti-patterns/.gitkeep            # (Phase 1)
+│   └── expertise/.gitkeep                # (Phase 1)
+├── skills/
+│   ├── session-memory/
+│   │   └── SKILL.md                      # Checkpoint & session state (Phase 2)
+│   └── error-recovery/
+│       └── SKILL.md                      # Failure handling & rollback (Phase 3)
+├── agents/
+│   └── research/
+│       └── knowledge-searcher/
+│           └── AGENT.md                  # Search knowledge base (Phase 5)
+└── docs/
+    └── layer3-memory-persistence.md      # L3 explanation (Phase 7)
+```
+
+---
+
+### What Comes Next
+
+Layer 3 provides the memory infrastructure. Future layers build on it:
+
+- **L4 Execution:** Rules for spec-first, quality gates; commands for `/specify`, `/plan`, `/work`, `/review`, `/checkpoint`, `/rewind`, `/abort`; remaining 11 agents (2 specification + 9 review)
+- **L5 Integration:** MCP connections to external tools
+- **L6 Compounding:** Knowledge capture, reflection loops, `session-end-persist` hook, `/compound` workflow
+- **L7 Measurement:** Metrics, `/context-status` command, effectiveness tracking
