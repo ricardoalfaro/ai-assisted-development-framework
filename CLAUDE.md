@@ -4,15 +4,15 @@
 
 This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development Framework** -- a structured system that transforms AI assistants from stateless tools into compounding engineering systems.
 
-- **Current state:** Layers 1-4, 6 (Context, Orchestration, Memory, Execution, Compounding) implemented
+- **Current state:** Layers 1-4, 6-7 complete (all layers implemented; L5 skipped -- project-specific)
 - **Full framework:** See `AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
-- **Plugin version:** 0.5.0
+- **Plugin version:** 0.6.0
 
 ## Architecture
 
 | Layer | Name | Purpose |
 |-------|------|---------|
-| L7 | Measurement | Track, evaluate, optimize |
+| **L7** | **Measurement** | **Track, evaluate, optimize (active)** |
 | **L6** | **Compounding** | **Learn from work, improve over time (active)** |
 | L5 | Integration | Connect to external tools/services (skipped -- project-specific) |
 | **L4** | **Execution** | **Govern how work gets done (active)** |
@@ -38,6 +38,12 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 | `/rewind` | Restore previous state | After errors |
 | `/abort` | Graceful workflow termination | When needed |
 | `/compound` | Capture learnings to knowledge base | Final workflow step |
+| `/metrics` | Full metrics dashboard | Anytime |
+| `/context-status` | Context utilization snapshot | Anytime |
+| `/debug` | System component inventory | Anytime |
+| `/trace` | Decision history (current session) | Anytime |
+| `/logs` | Execution history (across sessions) | Anytime |
+| `/diagnose` | Failure analysis and recovery | After errors |
 
 **Workflows:**
 - Greenfield: `/specify` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/compound`
@@ -56,6 +62,7 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 | `human-checkpoint` | L4 | Define HITL approval points in workflows |
 | `reflection-loop` | L6 | Extract patterns and learnings from sessions |
 | `compound-docs` | L6 | Create structured knowledge entries |
+| `eval-harness` | L7 | Collect and evaluate metrics from artifacts |
 
 ## Available Agents
 
@@ -115,7 +122,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~121 lines
+- Keep this file under 200 lines -- currently at ~128 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file

@@ -178,3 +178,8 @@ Follow `.claude/rules/model-selection.md`:
 
 - **Knowledge search before work:** Always include `knowledge-searcher` in research fan-outs to check for prior art before starting new work. This surfaces previously captured patterns, fixes, and decisions that may be relevant.
 - **Compound after work:** After `/review` completes, prompt the user to run `/compound` to capture any patterns, fixes, or decisions discovered during implementation. This closes the compounding loop.
+
+### L7 Integration
+
+- **Measurement commands are low-cost:** All L7 commands (`/metrics`, `/context-status`, `/debug`, `/trace`, `/logs`, `/diagnose`) are safe to run alongside other work. They read existing artifacts without spawning agents.
+- **Pre-fan-out context check:** Run `/context-status` before large agent fan-outs when utilization is unknown. This costs ~1-2K tokens and prevents launching agents when context is already pressured.

@@ -977,3 +977,171 @@ ai-assisted-development-framework/
 Layer 6 completes the compounding loop. The remaining layer:
 
 - **L7 Measurement:** `/metrics`, `/context-status`, `/debug`, `/trace`, `/diagnose`, `/logs` commands, eval harness, effectiveness tracking
+
+---
+
+## Layer 7: Measurement
+
+**Version:** 0.6.0
+**Date:** 2026-02-18
+**Status:** Complete (final layer)
+
+### Summary
+
+L7 adds measurement, diagnostics, and observability. 7 new skills (1 foundation + 6 command-skills). No new agents, rules, hooks, or templates. All metrics computed on-demand from existing artifacts.
+
+### Key Decisions
+
+1. **Compute on-demand, no metrics database.** Every metric derives from artifacts that already exist (git log, knowledge/index.md, checkpoints, session-summary). No `.claude/memory/metrics/`. No persistent store.
+2. **Point-in-time snapshots, not trends.** Trend metrics that require time-series data are reported as "N/A -- requires historical data" rather than fabricated numbers.
+3. **Three fidelity levels.** Available (computable with confidence), Estimable (approximated), Unavailable (requires missing instrumentation). Honest labeling prevents false confidence.
+4. **`eval-harness` as foundation skill.** Same pattern as L6: `reflection-loop` is to `/compound` what `eval-harness` is to `/metrics`.
+5. **`/context-status` wraps `context-manager`.** Reports state (read-only snapshot), does not optimize. Different trigger, different output.
+6. **Clear command responsibility partitioning.** Each command answers exactly one question. No overlap.
+
+---
+
+### Phase 0: Version Bump
+
+- Updated `.claude-plugin/plugin.json`: version 0.5.0 → 0.6.0, description mentions L7
+
+---
+
+### Phase 1: Eval Harness Skill
+
+- Created `skills/eval-harness/SKILL.md`
+
+**Decisions:**
+- **5 metric collection protocols** matching the 5 categories in `appendix/metrics-catalog.md`: Context, Quality, Compounding, Efficiency, Human-AI Collaboration
+- **Fidelity tagging per metric:** Each metric tagged as Available, Estimable, or Unavailable so users know what to trust
+- **References metrics catalog:** Does not duplicate metric definitions; points to `appendix/metrics-catalog.md`
+- **Evaluation patterns included:** pass@k and pass^k formulas from the catalog
+
+---
+
+### Phase 2: `/context-status` Command-Skill
+
+- Created `skills/context-status/SKILL.md`
+
+**Decisions:**
+- **Wraps `context-manager` heuristic, does not duplicate it:** Applies the same estimation method, presents as a user-friendly snapshot
+- **Read-only vs. optimization distinction:** `/context-status` reports. `context-manager` optimizes. Clear separation.
+- **Very low context cost:** ~1-2K tokens. Safe at any utilization, including >85%
+
+---
+
+### Phase 3: `/debug` Command-Skill
+
+- Created `skills/debug/SKILL.md`
+
+**Decisions:**
+- **Full inventory across all component types:** Plugin info, hooks, rules, skills (categorized as command vs. utility), agents (by category), knowledge base, memory state
+- **Listing, not reading:** Low cost because it lists directories and counts files rather than reading full contents
+- **Useful for layer verification:** Can confirm a layer is fully implemented by checking all expected components are present
+
+---
+
+### Phase 4: `/trace` and `/logs` Command-Skills
+
+- Created `skills/trace/SKILL.md`
+- Created `skills/logs/SKILL.md`
+
+**Decisions:**
+- **Clear scope separation:** `/trace` = current session decisions. `/logs` = recent activity across sessions.
+- **Different time horizons:** `/trace` looks at the current session. `/logs` looks at the last 7 days.
+- **Different sources:** `/trace` prioritizes checkpoints and session-summary. `/logs` prioritizes staged learnings and git history.
+
+---
+
+### Phase 5: `/diagnose` Command-Skill
+
+- Created `skills/diagnose/SKILL.md`
+
+**Decisions:**
+- **Retrospective vs. active distinction:** `/diagnose` is "why did it fail" (past). `error-recovery` is "how to recover" (present). Complementary, not overlapping.
+- **5 failure categories:** Context exhaustion, workflow violation, tool/command failure, agent failure, state corruption. Each maps to specific recovery strategies.
+- **Knowledge base integration:** Checks `knowledge/anti-patterns/` and `knowledge/fixes/` for previously documented similar failures.
+
+---
+
+### Phase 6: `/metrics` Command-Skill
+
+- Created `skills/metrics/SKILL.md`
+
+**Decisions:**
+- **Invokes `eval-harness` for all 5 categories:** Does not duplicate collection logic. Orchestrates and presents.
+- **Dashboard format:** Structured tables organized by category with value, target, status, and fidelity columns.
+- **Alerts section:** Highlights Warning and Critical metrics with suggested actions from `appendix/metrics-catalog.md`.
+- **Fidelity summary:** Reports how many metrics are Available vs. Estimable vs. Unavailable so the user knows data quality.
+
+---
+
+### Phase 7: Update Existing Files
+
+- Updated `CLAUDE.md`:
+  - Current state: "Layers 1-4, 6-7 complete (all layers implemented; L5 skipped)"
+  - Plugin version: 0.6.0
+  - Architecture table: L7 active (bold)
+  - Commands table: added 6 measurement commands
+  - Skills table: added `eval-harness`
+  - Line count: ~128 lines (under 200 limit)
+
+- Updated `skills/orchestrator/SKILL.md`:
+  - Added L7 Integration section: measurement commands are low-cost, `/context-status` before fan-outs
+
+---
+
+### Phase 8: Documentation
+
+- Created `docs/layer7-measurement.md`
+- Appended L7 section to `docs/implementation-log.md` (this section)
+
+---
+
+### Verification
+
+- [x] `.claude-plugin/plugin.json` -- version 0.6.0
+- [x] `CLAUDE.md` -- under 200 lines (~128 lines), L7 active, all layers marked complete
+- [x] All 7 new SKILL.md files have valid YAML frontmatter
+- [x] `eval-harness` references `appendix/metrics-catalog.md`
+- [x] `/context-status` references `context-manager` skill (does not duplicate)
+- [x] `/diagnose` references `error-recovery` skill
+- [x] `/metrics` invokes `eval-harness` for all 5 categories
+- [x] Each command-skill notes its context cost
+- [x] `skills/orchestrator/SKILL.md` -- L7 integration section added
+- [x] `docs/layer7-measurement.md` -- follows L1-L6 structure
+- [x] `docs/implementation-log.md` -- L7 section appended
+- [x] No new agents, rules, hooks, or templates created
+- [x] Cross-references consistent
+
+### Final Directory Structure (new files only)
+
+```
+ai-assisted-development-framework/
+├── skills/
+│   ├── eval-harness/SKILL.md           # Measurement foundation (Phase 1)
+│   ├── context-status/SKILL.md         # /context-status command (Phase 2)
+│   ├── debug/SKILL.md                  # /debug command (Phase 3)
+│   ├── trace/SKILL.md                  # /trace command (Phase 4)
+│   ├── logs/SKILL.md                   # /logs command (Phase 4)
+│   ├── diagnose/SKILL.md              # /diagnose command (Phase 5)
+│   └── metrics/SKILL.md               # /metrics command (Phase 6)
+└── docs/
+    └── layer7-measurement.md           # L7 explanation (Phase 8)
+```
+
+---
+
+### What Comes Next
+
+Layer 7 completes the 7-Layer AI-Assisted Development Framework. All layers are implemented:
+
+| Layer | Version | Components |
+|-------|---------|------------|
+| L1 Context | 0.1.0 | 2 rules, 1 skill, CLAUDE.md |
+| L2 Orchestration | 0.2.0 | 1 skill, 12 agents, 3 orchestration patterns |
+| L3 Memory | 0.3.0 | 2 skills, 1 agent, 2 hooks, knowledge infrastructure |
+| L4 Execution | 0.4.0 | 2 rules, 4 skills, 13 command-skills, 4 agents, templates |
+| L5 Integration | -- | Skipped (project-specific) |
+| L6 Compounding | 0.5.0 | 3 skills (incl. /compound), 1 hook |
+| L7 Measurement | 0.6.0 | 7 skills (incl. 6 diagnostic commands) |
