@@ -173,3 +173,8 @@ Follow `.claude/rules/model-selection.md`:
 
 - **Error recovery:** When an orchestration pattern encounters a failure, the `error-recovery` skill provides recovery strategies. See `skills/error-recovery/SKILL.md` for fan-out, pipeline, and iterative failure handling guidance.
 - **Knowledge search:** The `knowledge-searcher` agent can be included in fan-out research patterns alongside other research agents to check for prior art before starting new work.
+
+### L6 Integration
+
+- **Knowledge search before work:** Always include `knowledge-searcher` in research fan-outs to check for prior art before starting new work. This surfaces previously captured patterns, fixes, and decisions that may be relevant.
+- **Compound after work:** After `/review` completes, prompt the user to run `/compound` to capture any patterns, fixes, or decisions discovered during implementation. This closes the compounding loop.

@@ -821,3 +821,159 @@ Layer 4 provides the execution infrastructure. Future layers build on it:
 - **L5 Integration:** MCP connections to external tools (Playwright, GitHub, databases), integration hooks (lint-on-edit)
 - **L6 Compounding:** `/compound` command, reflection loops, `session-end-persist` hook, knowledge population
 - **L7 Measurement:** `/metrics`, `/context-status`, `/debug`, `/trace`, `/diagnose`, `/logs` commands, eval harness
+
+---
+
+## Layer 6: Compounding
+
+### Session Info
+
+- **Date:** 2026-02-18
+- **Starting state:** L1-L4 implemented (v0.4.0), L5 skipped
+- **Ending state:** L1-L4, L6 implemented (v0.5.0)
+- **Explanation doc:** `docs/layer6-compounding.md`
+
+### Key Decision: Skip L5
+
+L5 (Integration) defines MCP configurations and integration hooks. These are project-specific -- they configure which external tools a particular project connects to (Playwright, GitHub, databases). This is a framework plugin, not a concrete application. L5 components would either be inactive examples or hardcoded to one project's needs. Skipped entirely.
+
+### Key Decision: 4 Components, Not 5
+
+The component inventory lists 5 L6 components. After analysis:
+
+| Component | Decision | Rationale |
+|-----------|----------|-----------|
+| `reflection-loop` skill | Built | Extraction brain -- analyzes session signals |
+| `compound-docs` skill | Built | Entry creator -- applies templates, writes files |
+| `/compound` command-skill | Built | Orchestrates the compounding loop |
+| `session-end-persist` hook | Built | Thin metadata capture on session end |
+| `knowledge-search` skill | Skipped | Redundant -- `knowledge-searcher` agent (L3) already handles retrieval |
+
+### Key Decision: Hook Is Thin
+
+Shell scripts cannot reason -- they have no AI model access. The `session-end-persist` hook writes a breadcrumb file to `.claude/memory/learnings/`. The actual analysis happens when the user runs `/compound`, which invokes the `reflection-loop` skill in the AI context. Same pattern as L3's `pre-compact-save` hook.
+
+### Key Decision: Semi-Interactive `/compound`
+
+Fully automatic risks capturing noise. Fully manual is too much friction. The balance: automatic scan → propose candidates → user confirms each one. The HITL step is the quality gate for knowledge.
+
+---
+
+### Phase 0: Version Bump
+
+- Updated `.claude-plugin/plugin.json` version from 0.4.0 to 0.5.0
+
+---
+
+### Phase 1: Session-End Persist Hook
+
+- Created `.claude/hooks/session-end-persist.sh`
+- Updated `.claude/settings.json` to register `Stop` event hook
+
+**Decisions:**
+- **Follows `pre-compact-save.sh` pattern:** Same structure -- read stdin JSON, extract fields, write JSON to staging area, exit 0.
+- **Content check before staging:** Only writes a staging file if `.claude/memory/session-summary.md` has real content (not just the template header). Avoids creating empty breadcrumbs for trivial sessions.
+- **Staging file is a breadcrumb:** Contains timestamp, session ID, and path references. Does not contain extracted learnings -- that is the AI's job in `/compound`.
+
+---
+
+### Phase 2: Reflection Loop Skill
+
+- Created `skills/reflection-loop/SKILL.md`
+
+**Decisions:**
+- **Skill (in-context), not agent (isolated):** Reflection requires session context -- what was discussed, decided, solved. Agents run in isolated contexts without this information. Skills operate in the parent context where session state is available.
+- **Five extraction questions:** For each input source, ask: problem solved? pattern found? decision made? approach rejected? expertise built? Each question maps to a knowledge category.
+- **Quality filter before output:** Not already captured, non-trivial, clear title, future value, specific enough. Prevents noise from reaching the user.
+
+---
+
+### Phase 3: Compound Docs Skill
+
+- Created `skills/compound-docs/SKILL.md`
+
+**Decisions:**
+- **References `appendix/knowledge-templates.md` for templates:** Five category-specific templates plus Quick Capture. The skill selects and applies the right one.
+- **ADR auto-numbering:** Counts existing files in `knowledge/decisions/` to determine the next number. Follows the `adr-{NNN}-{title}.md` convention.
+- **Duplicate checking:** Scans `knowledge/index.md` before writing. If a potential duplicate exists, asks the user.
+- **Index maintenance:** Updates category sections and "Recently Added" in `knowledge/index.md`. Replaces `_No entries yet._` placeholders on first entry.
+
+---
+
+### Phase 4: `/compound` Command-Skill
+
+- Created `skills/compound/SKILL.md`
+
+**Decisions:**
+- **5-step procedure:** Gather context → reflect → present to user → write entries → report. Mirrors the compounding loop.
+- **Gate-in and gate-out defined:** Gate in: review complete. Gate out: knowledge indexed. Follows L4's quality gate pattern.
+- **Standalone usage supported:** User can describe a learning directly without going through the full workflow scan.
+- **Low context impact:** No agent fan-out (~2,000-4,000 tokens). Safe at high utilization.
+
+---
+
+### Phase 5: Update Existing Files
+
+- Updated `CLAUDE.md`:
+  - Current state: "Layers 1-4, 6"
+  - Plugin version: 0.5.0
+  - Architecture table: L6 active, L5 skipped
+  - Commands table: added `/compound`
+  - Workflows: appended `→ /compound` to both
+  - Skills table: added `reflection-loop`, `compound-docs`
+  - Line count: ~121 lines (under 200 limit)
+
+- Updated `skills/orchestrator/SKILL.md`:
+  - Added L6 Integration section with knowledge search convention and compound-after-work prompt
+
+- Updated `.claude/settings.json`:
+  - Added Stop event hook (done in Phase 1)
+
+---
+
+### Phase 6: Documentation
+
+- Created `docs/layer6-compounding.md`
+- Appended L6 section to `docs/implementation-log.md` (this section)
+
+---
+
+### Verification
+
+- [x] `.claude-plugin/plugin.json` -- version 0.5.0
+- [x] `CLAUDE.md` -- under 200 lines (~127 lines)
+- [x] All YAML frontmatter valid in new skills
+- [x] `skills/reflection-loop/SKILL.md` -- defines input sources and candidate format
+- [x] `skills/compound-docs/SKILL.md` -- references `appendix/knowledge-templates.md`
+- [x] `skills/compound/SKILL.md` -- gate-in, gate-out, 5-step procedure
+- [x] `.claude/hooks/session-end-persist.sh` -- follows pre-compact-save pattern, executable
+- [x] `.claude/settings.json` -- Stop hook registered
+- [x] `skills/orchestrator/SKILL.md` -- L6 integration section added
+- [x] `docs/layer6-compounding.md` -- follows L1-L4 structure
+- [x] `docs/implementation-log.md` -- L6 section appended
+- [x] `knowledge-search` skill NOT created (documented as skipped)
+- [x] No new agents created
+- [x] Cross-references consistent
+
+### Final Directory Structure (new files only)
+
+```
+ai-assisted-development-framework/
+├── .claude/
+│   └── hooks/
+│       └── session-end-persist.sh          # Session-end metadata (Phase 1)
+├── skills/
+│   ├── reflection-loop/SKILL.md            # Extract learnings (Phase 2)
+│   ├── compound-docs/SKILL.md              # Create knowledge entries (Phase 3)
+│   └── compound/SKILL.md                   # /compound command (Phase 4)
+└── docs/
+    └── layer6-compounding.md               # L6 explanation (Phase 6)
+```
+
+---
+
+### What Comes Next
+
+Layer 6 completes the compounding loop. The remaining layer:
+
+- **L7 Measurement:** `/metrics`, `/context-status`, `/debug`, `/trace`, `/diagnose`, `/logs` commands, eval harness, effectiveness tracking

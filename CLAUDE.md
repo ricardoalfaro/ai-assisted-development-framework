@@ -4,17 +4,17 @@
 
 This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development Framework** -- a structured system that transforms AI assistants from stateless tools into compounding engineering systems.
 
-- **Current state:** Layers 1-4 (Context, Orchestration, Memory, Execution) implemented
+- **Current state:** Layers 1-4, 6 (Context, Orchestration, Memory, Execution, Compounding) implemented
 - **Full framework:** See `AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
-- **Plugin version:** 0.4.0
+- **Plugin version:** 0.5.0
 
 ## Architecture
 
 | Layer | Name | Purpose |
 |-------|------|---------|
 | L7 | Measurement | Track, evaluate, optimize |
-| L6 | Compounding | Learn from work, improve over time |
-| L5 | Integration | Connect to external tools/services |
+| **L6** | **Compounding** | **Learn from work, improve over time (active)** |
+| L5 | Integration | Connect to external tools/services (skipped -- project-specific) |
 | **L4** | **Execution** | **Govern how work gets done (active)** |
 | **L3** | **Memory** | **Persist state across sessions (active)** |
 | **L2** | **Orchestration** | **Coordinate multiple agents/tasks (active)** |
@@ -37,10 +37,11 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 | `/checkpoint` | Create named save point | Anytime |
 | `/rewind` | Restore previous state | After errors |
 | `/abort` | Graceful workflow termination | When needed |
+| `/compound` | Capture learnings to knowledge base | Final workflow step |
 
 **Workflows:**
-- Greenfield: `/specify` → `/clarify` → `/plan` → `/approve` → `/work` → `/review`
-- Brownfield: `/propose` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/archive`
+- Greenfield: `/specify` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/compound`
+- Brownfield: `/propose` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/archive` → `/compound`
 
 ## Available Skills
 
@@ -53,6 +54,8 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 | `constitutional-check` | L4 | Validate artifacts against constitutional articles |
 | `cross-validate` | L4 | Ensure consistency across spec/plan/code/tests |
 | `human-checkpoint` | L4 | Define HITL approval points in workflows |
+| `reflection-loop` | L6 | Extract patterns and learnings from sessions |
+| `compound-docs` | L6 | Create structured knowledge entries |
 
 ## Available Agents
 
@@ -112,7 +115,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~119 lines
+- Keep this file under 200 lines -- currently at ~121 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file
