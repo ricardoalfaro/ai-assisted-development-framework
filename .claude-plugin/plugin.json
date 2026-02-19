@@ -1,5 +1,5 @@
 {
   "name": "ai-dev-framework",
-  "version": "0.3.0",
-  "description": "7-Layer AI-Assisted Development Framework - Context Management (L1) + Orchestration (L2) + Memory (L3)"
+  "version": "0.4.0",
+  "description": "7-Layer AI-Assisted Development Framework - Context (L1) + Orchestration (L2) + Memory (L3) + Execution (L4)"
 }

@@ -558,7 +558,266 @@ ai-assisted-development-framework/
 
 Layer 3 provides the memory infrastructure. Future layers build on it:
 
-- **L4 Execution:** Rules for spec-first, quality gates; commands for `/specify`, `/plan`, `/work`, `/review`, `/checkpoint`, `/rewind`, `/abort`; remaining 11 agents (2 specification + 9 review)
+- **L4 Execution:** Rules for quality gates, constitutional compliance; commands for `/specify`, `/plan`, `/work`, `/review`, `/checkpoint`, `/rewind`, `/abort`; remaining 11 agents (2 specification + 9 review)
 - **L5 Integration:** MCP connections to external tools
 - **L6 Compounding:** Knowledge capture, reflection loops, `session-end-persist` hook, `/compound` workflow
 - **L7 Measurement:** Metrics, `/context-status` command, effectiveness tracking
+
+---
+
+## Layer 4: Execution
+
+### Session Info
+
+- **Date:** 2026-02-18
+- **Starting state:** L1-L3 implemented (v0.3.0), 4 commits on main
+- **Ending state:** L1-L4 implemented (v0.4.0)
+- **Explanation doc:** `docs/layer4-execution.md`
+
+### Key Decision: 30 Components, Not 44
+
+The component inventory lists 44+ components across L4-L7. After dependency analysis, 30 are built now:
+
+| Component Type | Count | Built in L4 |
+|----------------|-------|-------------|
+| Workflow command-skills | 8 | specify, clarify, plan, work, review, propose, archive, approve |
+| Memory command-skills | 3 | checkpoint, rewind, abort (wrapping L3 skills) |
+| Execution skills | 3 | constitutional-check, cross-validate, human-checkpoint |
+| Rules | 2 | quality-gates, constitutional-compliance |
+| Specification agents | 2 | consistency-validator, testability-reviewer |
+| Review agents | 9 | security-sentinel, performance-oracle, accessibility-guardian, constitutional-checker, spec-compliance-reviewer, code-simplicity-reviewer, architecture-strategist, data-integrity-guardian, pattern-recognition-specialist |
+| Templates | 6 | spec, plan, tasks, constitution, knowledge, proposal |
+| **Total** | **33** | |
+
+Deferred: `/compound` → L6, measurement commands → L7.
+
+### Key Decision: Commands Are Skills
+
+Claude Code has no native "command" type. Commands are implemented as skills at `skills/{name}/SKILL.md` with descriptive YAML frontmatter for auto-detection. When a user says `/specify`, Claude loads `skills/specify/SKILL.md`.
+
+### Key Decision: Three Review Agents Use Sonnet
+
+Per the model-selection rule, haiku is default. Three review agents handle P1-blocking concerns requiring deeper reasoning:
+- `security-sentinel` (OWASP/vulnerability analysis)
+- `constitutional-checker` (article compliance)
+- `data-integrity-guardian` (validation/type safety)
+
+---
+
+### Phase 0: Version Bump
+
+- Updated `.claude-plugin/plugin.json` version from 0.3.0 to 0.4.0
+
+---
+
+### Phase 1: Templates
+
+- Created `templates/` directory with 6 template files
+
+**Files created:**
+- `templates/spec-template.md` -- feature specification structure
+- `templates/plan-template.md` -- implementation plan structure
+- `templates/tasks-template.md` -- task breakdown structure
+- `templates/constitution-template.md` -- project constitution structure
+- `templates/knowledge-template.md` -- knowledge entry structure
+- `templates/proposal-template.md` -- change proposal structure
+
+**Decisions:**
+- **Templates at root level:** Matches `CLAUDE.md` Conventions which already listed "Templates: Output structures in `templates/` (future)". Now active.
+- **Placeholder sections:** Templates contain `{placeholder}` and `[Required]` markers that commands fill in. Not hardcoded content.
+- **Knowledge template simplified:** Full category-specific templates remain in `appendix/knowledge-templates.md`. The template provides a common structure with a reference to the appendix.
+
+---
+
+### Phase 2: Rules
+
+- Created `.claude/rules/quality-gates.md`
+- Created `.claude/rules/constitutional-compliance.md`
+
+**Decisions:**
+- **Rules are concise:** ~40-50 lines each. Rules are always loaded, so brevity matters for token budget.
+- **Severity system in quality-gates:** P1 (blocks), P2 (high), P3 (medium), P4 (low). P1 cannot be waived.
+- **Constitutional-compliance references appendix:** Full articles in `appendix/constitutional-articles.md`. Rule provides the enforcement point mapping, not article content.
+
+---
+
+### Phase 3: Execution Skills
+
+- Created `skills/constitutional-check/SKILL.md`
+- Created `skills/cross-validate/SKILL.md`
+- Created `skills/human-checkpoint/SKILL.md`
+
+**Decisions:**
+- **Skills (on-demand), not Rules (always-active):** Validation is invoked at specific moments (gate checks, phase transitions). Always loading would waste tokens.
+- **Constitutional-check maps articles to phases:** Different articles checked at different gates. Articles V-X deferred to specialized review agents.
+- **Cross-validate checks artifact pairs:** Spec↔Plan, Plan↔Tests, Spec↔Code. Catches gaps between related documents.
+- **Human-checkpoint defines two approval points:** Plan→Work and Review→Complete. Explicit approval required.
+
+---
+
+### Phase 4: Specification Agents
+
+- Created `agents/specification/consistency-validator/AGENT.md`
+- Created `agents/specification/testability-reviewer/AGENT.md`
+
+**Decisions:**
+- **Both use haiku:** Consistency checking is systematic comparison. Testability review is checklist-based evaluation. Neither requires deep reasoning.
+- **Follow existing AGENT.md pattern:** Same structure as clarity-checker and completeness-auditor (L2). YAML frontmatter, Purpose, When to Spawn, Input/Output Contract, Instructions, Model Justification.
+
+---
+
+### Phase 5: Review Agents
+
+- Created 9 agents at `agents/review/{name}/AGENT.md`
+
+**Files created:**
+- `agents/review/security-sentinel/AGENT.md` (sonnet)
+- `agents/review/performance-oracle/AGENT.md` (haiku)
+- `agents/review/accessibility-guardian/AGENT.md` (haiku)
+- `agents/review/constitutional-checker/AGENT.md` (sonnet)
+- `agents/review/spec-compliance-reviewer/AGENT.md` (haiku)
+- `agents/review/code-simplicity-reviewer/AGENT.md` (haiku)
+- `agents/review/architecture-strategist/AGENT.md` (haiku)
+- `agents/review/data-integrity-guardian/AGENT.md` (sonnet)
+- `agents/review/pattern-recognition-specialist/AGENT.md` (haiku)
+
+**Decisions:**
+- **New `review` agent category:** All review agents under `agents/review/`. Separate from research, orchestration, and specification.
+- **Sonnet for P1 blockers requiring deep reasoning:** security-sentinel (vulnerability identification requires understanding attacker models), constitutional-checker (compliance requires reasoning about intent and traceability), data-integrity-guardian (data flow analysis requires understanding system boundaries).
+- **All outputs include P1-P4 severity:** Consistent severity classification enables the quality gate to check for P1 blockers.
+- **Each agent maps to constitutional articles:** security-sentinel → Article V, accessibility-guardian → Article VI, performance-oracle → Article VII, constitutional-checker → Articles I-X.
+
+---
+
+### Phase 6: Workflow Command-Skills
+
+- Created 8 command-skills for workflow phases
+
+**Files created:**
+- `skills/specify/SKILL.md` -- greenfield entry point, research + spec validation
+- `skills/clarify/SKILL.md` -- resolve [NEEDS CLARIFICATION] markers
+- `skills/plan/SKILL.md` -- create plan + tasks, constitutional gate
+- `skills/work/SKILL.md` -- task loop (WIP=1), test-first
+- `skills/review/SKILL.md` -- fan-out 9 review agents, severity triage
+- `skills/propose/SKILL.md` -- brownfield entry point, change proposal
+- `skills/archive/SKILL.md` -- merge delta specs, archive change folder
+- `skills/approve/SKILL.md` -- HITL approval, record decision
+
+**Decisions:**
+- **Gate-in and gate-out documented in each skill:** Every command-skill states its entry condition and exit condition, connecting to the quality-gates rule.
+- **Agent fan-out counts documented:** /specify uses 7 agents, /review uses 9 agents. Context cost noted for L1 integration.
+- **WIP=1 in /work:** One task at a time. Simpler state management, clearer progress tracking.
+
+---
+
+### Phase 7: Memory Command-Skills
+
+- Created 3 command-skills wrapping L3 skills
+
+**Files created:**
+- `skills/checkpoint/SKILL.md` -- wraps session-memory "Create Checkpoint"
+- `skills/rewind/SKILL.md` -- wraps session-memory "List/Describe" + git operations
+- `skills/abort/SKILL.md` -- wraps error-recovery Abort Protocol
+
+**Decisions:**
+- **Thin wrappers:** These commands add user-invocation interface on top of existing L3 skill logic. They do not duplicate the skill content.
+- **Rewind uses git for file assessment:** `git diff` and `git stash` to show/manage file changes since checkpoint. The checkpoint JSON captures metadata; git captures file state.
+
+---
+
+### Phase 8: Update Existing Files
+
+- Updated `CLAUDE.md` (complete rewrite for L4)
+- Updated `skills/orchestrator/SKILL.md` (added agents, removed deferred section)
+- Updated `.claude-plugin/plugin.json` (version 0.4.0)
+
+**Decisions:**
+- **CLAUDE.md compact format:** Used grouped agent table (category rows with comma-separated agents) to fit 21 agents in 6 lines instead of 21. Result: ~119 lines, well under 200 limit.
+- **Orchestrator Agent Directory complete:** All 21 agents now listed. "Agents Deferred to Layer 4" section removed. Added Review Agents category with model annotations.
+- **Rules section added to CLAUDE.md:** Four rules listed (2 from L1, 2 from L4).
+
+---
+
+### Phase 9: Documentation
+
+- Created `docs/layer4-execution.md`
+- Appended L4 section to `docs/implementation-log.md`
+
+---
+
+### Verification
+
+- [x] 34 new files created in correct locations
+- [x] `.claude-plugin/plugin.json` -- version 0.4.0
+- [x] `CLAUDE.md` -- under 200 lines (~119 lines)
+- [x] All YAML frontmatter valid in new skills and agents
+- [x] All AGENT.md files follow existing pattern
+- [x] All SKILL.md files follow existing pattern
+- [x] Templates have placeholder sections
+- [x] Rules are concise (~40-50 lines each)
+- [x] Review agents specify P1-P4 severity in output
+- [x] Sonnet agents: security-sentinel, constitutional-checker, data-integrity-guardian
+- [x] All other agents: haiku
+- [x] Command-skills reference templates
+- [x] Workflow command-skills define gate-in and gate-out
+- [x] `skills/orchestrator/SKILL.md` updated with all 21 agents
+- [x] `docs/layer4-execution.md` follows L1/L2/L3 structure
+- [x] `docs/implementation-log.md` has L4 section
+
+### Final Directory Structure (new files only)
+
+```
+ai-assisted-development-framework/
+├── .claude/
+│   └── rules/
+│       ├── quality-gates.md                    # Phase transition rules (Phase 2)
+│       └── constitutional-compliance.md        # Article enforcement (Phase 2)
+├── templates/
+│   ├── spec-template.md                        # Feature spec structure (Phase 1)
+│   ├── plan-template.md                        # Implementation plan (Phase 1)
+│   ├── tasks-template.md                       # Task breakdown (Phase 1)
+│   ├── constitution-template.md                # Project constitution (Phase 1)
+│   ├── knowledge-template.md                   # Knowledge entry (Phase 1)
+│   └── proposal-template.md                    # Change proposal (Phase 1)
+├── skills/
+│   ├── constitutional-check/SKILL.md           # Validate vs constitution (Phase 3)
+│   ├── cross-validate/SKILL.md                 # Artifact consistency (Phase 3)
+│   ├── human-checkpoint/SKILL.md               # HITL approval points (Phase 3)
+│   ├── specify/SKILL.md                        # /specify command (Phase 6)
+│   ├── clarify/SKILL.md                        # /clarify command (Phase 6)
+│   ├── plan/SKILL.md                           # /plan command (Phase 6)
+│   ├── work/SKILL.md                           # /work command (Phase 6)
+│   ├── review/SKILL.md                         # /review command (Phase 6)
+│   ├── propose/SKILL.md                        # /propose command (Phase 6)
+│   ├── archive/SKILL.md                        # /archive command (Phase 6)
+│   ├── approve/SKILL.md                        # /approve command (Phase 6)
+│   ├── checkpoint/SKILL.md                     # /checkpoint command (Phase 7)
+│   ├── rewind/SKILL.md                         # /rewind command (Phase 7)
+│   └── abort/SKILL.md                          # /abort command (Phase 7)
+├── agents/
+│   ├── specification/
+│   │   ├── consistency-validator/AGENT.md      # Find contradictions (Phase 4)
+│   │   └── testability-reviewer/AGENT.md       # Verify testability (Phase 4)
+│   └── review/
+│       ├── security-sentinel/AGENT.md          # OWASP, auth (Phase 5)
+│       ├── performance-oracle/AGENT.md         # Core Web Vitals (Phase 5)
+│       ├── accessibility-guardian/AGENT.md      # WCAG compliance (Phase 5)
+│       ├── constitutional-checker/AGENT.md     # Article compliance (Phase 5)
+│       ├── spec-compliance-reviewer/AGENT.md   # Requirements coverage (Phase 5)
+│       ├── code-simplicity-reviewer/AGENT.md   # Complexity check (Phase 5)
+│       ├── architecture-strategist/AGENT.md    # Design patterns (Phase 5)
+│       ├── data-integrity-guardian/AGENT.md     # Validation, types (Phase 5)
+│       └── pattern-recognition-specialist/AGENT.md  # Anti-patterns (Phase 5)
+└── docs/
+    └── layer4-execution.md                     # L4 explanation (Phase 9)
+```
+
+---
+
+### What Comes Next
+
+Layer 4 provides the execution infrastructure. Future layers build on it:
+
+- **L5 Integration:** MCP connections to external tools (Playwright, GitHub, databases), integration hooks (lint-on-edit)
+- **L6 Compounding:** `/compound` command, reflection loops, `session-end-persist` hook, knowledge population
+- **L7 Measurement:** `/metrics`, `/context-status`, `/debug`, `/trace`, `/diagnose`, `/logs` commands, eval harness

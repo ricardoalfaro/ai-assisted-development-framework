@@ -84,11 +84,24 @@ Available agents by category. Use this directory to select agents for orchestrat
 |-------|---------|-------------|
 | `clarity-checker` | Flag ambiguous or vague language | `agents/specification/clarity-checker/` |
 | `completeness-auditor` | Check document coverage and missing elements | `agents/specification/completeness-auditor/` |
+| `consistency-validator` | Find contradictions within or between documents | `agents/specification/consistency-validator/` |
+| `testability-reviewer` | Verify requirements are testable | `agents/specification/testability-reviewer/` |
 
-### Agents Deferred to Layer 4
+### Review Agents
 
-- `consistency-validator`, `testability-reviewer` -- need `/specify` workflow
-- 9 review agents -- need `/review` command
+Run in fan-out during `/review`. Agents marked with (sonnet) use sonnet; all others use haiku.
+
+| Agent | Focus | Blocker? | Spawns From |
+|-------|-------|----------|-------------|
+| `security-sentinel` (sonnet) | OWASP, auth, injection | P1 | `agents/review/security-sentinel/` |
+| `performance-oracle` | Core Web Vitals, bundle size | No | `agents/review/performance-oracle/` |
+| `accessibility-guardian` | WCAG 2.1 AA | P1 (UI) | `agents/review/accessibility-guardian/` |
+| `constitutional-checker` (sonnet) | Article compliance | P1 | `agents/review/constitutional-checker/` |
+| `spec-compliance-reviewer` | Spec requirements coverage | P1 | `agents/review/spec-compliance-reviewer/` |
+| `code-simplicity-reviewer` | Over-engineering, complexity | No | `agents/review/code-simplicity-reviewer/` |
+| `architecture-strategist` | Design patterns, structure | No | `agents/review/architecture-strategist/` |
+| `data-integrity-guardian` (sonnet) | Validation, type safety | P1 | `agents/review/data-integrity-guardian/` |
+| `pattern-recognition-specialist` | Anti-pattern detection | No | `agents/review/pattern-recognition-specialist/` |
 
 ## Context Passing Protocol
 
