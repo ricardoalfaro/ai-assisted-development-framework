@@ -3,13 +3,16 @@
 > Entries are added through the `/compound` workflow (Layer 6). This index is the entry point for the `knowledge-searcher` agent.
 
 ## Patterns
-_No entries yet._
+- [Skills Not Agents for Context-Dependent Logic](patterns/architecture/skills-not-agents-for-context-logic.md) -- Use skills when the component needs current session state
+- [On-Demand Computation Over Persistent Storage](patterns/architecture/on-demand-computation.md) -- Derive metrics from existing artifacts instead of maintaining a data store
+- [Thin Hooks + Rich Skills for Event Processing](patterns/event-processing/thin-hooks-rich-skills.md) -- Shell hooks capture metadata; AI skills do the analysis
+- [Honest Fidelity Labeling for Metrics](patterns/measurement/honest-fidelity-labeling.md) -- Tag every metric with its data quality level
 
 ## Fixes
 _No entries yet._
 
 ## Decisions
-_No entries yet._
+- [ADR-001: Skip Layer 5 (Integration) as Project-Specific](decisions/adr-001-skip-l5-integration.md) -- L5 components depend on project-specific tool choices
 
 ## Anti-Patterns
 _No entries yet._
@@ -20,7 +23,11 @@ _No entries yet._
 ---
 
 ## Recently Added
-_No entries yet._
+- 2026-02-18: [Skills Not Agents for Context-Dependent Logic](patterns/architecture/skills-not-agents-for-context-logic.md)
+- 2026-02-18: [On-Demand Computation Over Persistent Storage](patterns/architecture/on-demand-computation.md)
+- 2026-02-18: [Thin Hooks + Rich Skills for Event Processing](patterns/event-processing/thin-hooks-rich-skills.md)
+- 2026-02-18: [Honest Fidelity Labeling for Metrics](patterns/measurement/honest-fidelity-labeling.md)
+- 2026-02-18: [ADR-001: Skip Layer 5 (Integration)](decisions/adr-001-skip-l5-integration.md)
 
 ## Needs Expansion
 _No entries yet._
