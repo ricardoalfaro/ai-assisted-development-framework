@@ -26,6 +26,10 @@ To make it installable via `/plugin install` into other projects:
 
 **Rules, CLAUDE.md, and project-level hooks are the backbone of L1 and L4 but don't travel with plugin installations.** The solution is a hybrid: plugin for portable components + a `/setup` command-skill that bootstraps project-specific config into the target directory.
 
+### Current Workaround: `/bootstrap`
+
+Before plugin conversion, the framework uses `/bootstrap <path>` (see `skills/bootstrap/SKILL.md`) to copy the entire project configuration into other directories. This is a project-level utility, not a framework skill -- it exists only because the framework is not yet a formal plugin. During plugin conversion, `/bootstrap` should be **removed** and replaced by the `/setup` skill described in step 3 below. The key difference: `/bootstrap` copies everything from this repo; `/setup` bootstraps only the project-specific config that doesn't travel with a plugin installation (rules, CLAUDE.md, knowledge structure, memory directories).
+
 ## Conversion Steps
 
 ### 1. Expand `plugin.json`

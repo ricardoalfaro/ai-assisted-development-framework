@@ -120,9 +120,17 @@ Quality gates: `.claude/rules/quality-gates.md`
 Full policy: `.claude/rules/context-budget.md`
 Model tiers: `.claude/rules/model-selection.md`
 
+## Setup Utility
+
+| Command | Purpose |
+|---------|---------|
+| `/bootstrap <path>` | Copy the framework to a new project directory |
+
+`/bootstrap` is **not a framework skill** -- it is a project-level utility for setting up the framework in other directories. It exists as a workaround because the framework is not yet a formal Claude Code plugin. When the project is converted to a distributable plugin (see `docs/plugin-conversion-guide.md`), `/bootstrap` will be replaced by a proper `/setup` skill within the plugin installation flow, and should be removed from this project.
+
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~128 lines
+- Keep this file under 200 lines -- currently at ~136 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file
