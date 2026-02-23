@@ -80,3 +80,9 @@ Present the proposal to the user. They can:
 
 - `changes/{change-name}/proposal.md` -- change proposal
 - `changes/{change-name}/impact.md` -- impact analysis
+
+## Suggested Next Step
+
+- **If the proposal has ambiguities:** Run `/clarify` to resolve them.
+- **If the proposal is clear and complete:** Run `/plan` to create the implementation plan.
+- **If the user requests modifications:** Revise the proposal and re-present.

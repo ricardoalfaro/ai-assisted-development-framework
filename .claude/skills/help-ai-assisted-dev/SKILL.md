@@ -64,6 +64,7 @@ Present the following sections directly to the user:
 |---------|-------------|
 | /help-ai-assisted-dev | This guide |
 | /start-development | Guided walkthrough for first-time users |
+| /update-me | See where you left off and what to do next |
 ```
 
 ### Section 2: Workflow Quick Reference
@@ -89,6 +90,7 @@ Present the following sections directly to the user:
 - **End of session?** → /compound
 - **Want to see system state?** → /debug
 - **Context getting full?** → /context-status
+- **Returning to a project?** → /update-me
 - **First time using this?** → /start-development
 - **Want to save progress?** → /checkpoint
 ```

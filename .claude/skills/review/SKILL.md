@@ -81,6 +81,12 @@ Review summary document presented to user with:
 - Remediation guidance for P1/P2
 - Overall assessment from each agent
 
+## Suggested Next Step
+
+- **If P1 findings exist:** Fix the identified issues, then re-run `/review`.
+- **If no P1 findings (greenfield):** Run `/approve` for final sign-off, then `/compound` to capture learnings.
+- **If no P1 findings (brownfield):** Run `/approve` for final sign-off, then `/archive` to merge changes, then `/compound`.
+
 ## L1 Integration
 
 Fan-out of 9 agents produces ~9,000-18,000 tokens of results re-entering the parent context. This is a high-cost operation. Only run when implementation is complete and tests pass. If context is above 50%, consider compacting before running review.

@@ -77,6 +77,12 @@ When all tasks are complete:
 - **Article II (Test-First):** Every task starts with writing a failing test
 - **Article IV (Integration-First):** Integration tests use real dependencies (mocks only for excepted external APIs)
 
+## Suggested Next Step
+
+- **If all tasks complete and all tests passing:** Run `/review` to start the multi-agent code review.
+- **If tests are failing:** Fix the failing tests before proceeding. Do not start review with broken tests.
+- **If context is above 75%:** Run `/checkpoint` to save progress, then continue `/work` in a new session.
+
 ## L1 Integration
 
 Implementation is context-intensive. Create checkpoints at 75% utilization (per context-budget rule). If context reaches 85%, save state and suggest compaction before continuing.

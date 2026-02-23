@@ -124,7 +124,48 @@ For **existing projects** that already have the framework. Updates only framewor
 2. **Locate the framework source**
    - Same as full copy: resolve from this skill's location
 
-3. **Sync framework components only**
+3. **Pre-sync validation -- Compare source vs destination**
+   Before overwriting, run a diff to understand what will change:
+   ```bash
+   # Compare each framework component directory
+   diff -rq <source>/.claude/skills/  <target>/.claude/skills/
+   diff -rq <source>/.claude/rules/   <target>/.claude/rules/
+   diff -rq <source>/.claude/hooks/   <target>/.claude/hooks/
+   diff -q  <source>/.claude/settings.json <target>/.claude/settings.json
+   diff -rq <source>/agents/          <target>/agents/
+   diff -rq <source>/templates/       <target>/templates/
+   diff -rq <source>/appendix/        <target>/appendix/
+   diff -rq <source>/.claude-plugin/  <target>/.claude-plugin/
+   ```
+
+   Present a validation report to the user:
+
+   ```
+   ## Sync Validation Report
+
+   | Component         | Status       | Details                          |
+   |-------------------|--------------|----------------------------------|
+   | .claude/skills/   | X changed    | list of changed/new/removed files|
+   | .claude/rules/    | Up to date   |                                  |
+   | agents/           | X changed    | list of changed/new/removed files|
+   | ...               | ...          | ...                              |
+
+   Summary: X components have changes, Y are already up to date.
+   ```
+
+   Classify each file difference as:
+   - **Modified**: file exists in both but content differs
+   - **New**: file exists in source but not in destination (will be added)
+   - **Removed**: file exists in destination but not in source (will be deleted)
+
+   If **all components are already up to date** (no differences found):
+   > Everything is already in sync. No changes needed.
+   - Stop here -- do not proceed with the copy step
+
+   If there **are differences**, ask the user for confirmation before proceeding:
+   > Proceed with syncing X changed components? (Y are already up to date and will not be touched.)
+
+4. **Sync framework components only**
    Replace framework-owned directories while preserving project files:
    ```bash
    rm -rf <target>/.claude/skills/ && cp -R .claude/skills/ <target>/.claude/skills/
@@ -137,7 +178,23 @@ For **existing projects** that already have the framework. Updates only framewor
    rm -rf <target>/.claude-plugin/ && cp -R .claude-plugin/ <target>/.claude-plugin/
    ```
 
-4. **Report what was synced**
+5. **Post-sync validation -- Verify the sync**
+   After copying, re-run the same diff to confirm source and destination now match:
+   ```bash
+   diff -rq <source>/.claude/skills/  <target>/.claude/skills/
+   diff -rq <source>/.claude/rules/   <target>/.claude/rules/
+   diff -rq <source>/.claude/hooks/   <target>/.claude/hooks/
+   diff -q  <source>/.claude/settings.json <target>/.claude/settings.json
+   diff -rq <source>/agents/          <target>/agents/
+   diff -rq <source>/templates/       <target>/templates/
+   diff -rq <source>/appendix/        <target>/appendix/
+   diff -rq <source>/.claude-plugin/  <target>/.claude-plugin/
+   ```
+
+   If any differences remain, report them as warnings. Otherwise confirm:
+   > Post-sync validation passed. All framework components match the source.
+
+6. **Report what was synced**
    List updated components with counts:
    - Number of skills synced
    - Number of agents synced
@@ -145,7 +202,7 @@ For **existing projects** that already have the framework. Updates only framewor
    - Number of hook scripts synced
    - Number of templates synced
 
-5. **Confirm preserved files**
+7. **Confirm preserved files**
    > The following were preserved (not touched):
    > - CLAUDE.md (project-specific)
    > - knowledge/ (project learnings)

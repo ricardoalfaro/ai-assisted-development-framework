@@ -87,6 +87,11 @@ Present the plan summary to the user via the `human-checkpoint` skill:
 - `specs/{feature-name}/plan.md` -- implementation plan
 - `specs/{feature-name}/tasks.md` -- task breakdown
 
+## Suggested Next Step
+
+- **If constitutional gate passed:** Run `/approve` to review and approve the plan before implementation begins.
+- **If constitutional gate failed:** Revise the plan to address the violations, then re-run the constitutional gate.
+
 ## L1 Integration
 
 Research phase spawns 3 agents (~3,000-6,000 tokens of results). Plan and tasks creation is in-context work. Total context impact is moderate. If context is above 60%, consider compacting before starting.

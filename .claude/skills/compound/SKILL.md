@@ -117,3 +117,9 @@ This command has low context impact:
 - Uses `compound-docs` skill for entry creation (Step 4)
 - Staged learnings from `session-end-persist` hook provide input signals (Step 1)
 - The `knowledge-searcher` agent (L3) surfaces stored knowledge in future sessions
+
+## Suggested Next Step
+
+- **If ending the session:** Session is complete. Learnings are saved for future sessions.
+- **If continuing work:** Run `/checkpoint` to save current state, then start a new workflow with `/specify` (greenfield) or `/propose` (brownfield).
+- **If quick captures were created:** Note the entries marked "Needs Expansion" in `knowledge/index.md` for future enrichment.

@@ -62,3 +62,8 @@ After all markers are resolved:
 ## Output
 
 - Updated `specs/{feature-name}/spec.md` with all clarifications resolved
+
+## Suggested Next Step
+
+- **If no `[NEEDS CLARIFICATION]` markers remain:** Run `/plan` to create the implementation plan.
+- **If markers remain but are blocked on external info:** Run `/checkpoint` to save progress. Resume `/clarify` when information is available.

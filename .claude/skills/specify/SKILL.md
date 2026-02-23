@@ -83,6 +83,11 @@ Check for `[NEEDS CLARIFICATION]` markers:
 
 - `specs/{feature-name}/spec.md` -- the specification document
 
+## Suggested Next Step
+
+- **If no `[NEEDS CLARIFICATION]` markers remain:** Run `/plan` to create the implementation plan.
+- **If markers remain:** Run `/clarify` to resolve ambiguities before planning.
+
 ## L1 Integration
 
 This command spawns up to 7 agents (3 research + 4 specification). Each runs in an isolated context. Results re-enter the parent context at ~1,000-2,000 tokens each. Total context impact: ~7,000-14,000 tokens for agent results. Check context utilization before Phase 2 if above 50%.

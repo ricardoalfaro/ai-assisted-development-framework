@@ -72,3 +72,8 @@ Increment the spec version number in the updated specification.
 
 - Updated source specification(s)
 - Archived change folder at `specs/_archive/{date}-{change-name}/`
+
+## Suggested Next Step
+
+- **If this completes the brownfield workflow:** Run `/compound` to capture session learnings.
+- **If additional changes are needed:** Start a new `/propose` cycle for the next change.

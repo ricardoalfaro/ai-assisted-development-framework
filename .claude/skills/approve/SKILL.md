@@ -62,3 +62,10 @@ Record the approval:
 - Approval is explicit -- silence or ambiguity is not approval
 - The user can also reject or request changes instead of approving
 - If rejecting: document the reason and return to the previous phase
+
+## Suggested Next Step
+
+- **If plan was approved:** Run `/work` to begin implementation.
+- **If review was approved (greenfield):** Run `/compound` to capture session learnings.
+- **If review was approved (brownfield):** Run `/archive` to merge changes to source specs, then `/compound`.
+- **If the user rejected:** Return to the previous phase (`/plan` or `/review`) to address feedback.

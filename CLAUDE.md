@@ -46,6 +46,7 @@ Workflow commands implemented as skills at `.claude/skills/{name}/SKILL.md`:
 | `/diagnose` | Failure analysis and recovery | After errors |
 | `/help-ai-assisted-dev` | Command reference and decision guide | Anytime |
 | `/start-development` | Guided walkthrough for new users | First time |
+| `/update-me` | Session orientation for returning users | Session start |
 
 **Workflows:**
 - Greenfield: `/specify` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/compound`
