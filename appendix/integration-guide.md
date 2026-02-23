@@ -214,7 +214,7 @@ Before enabling any integration, verify security posture.
 
 For complex integrations, create a dedicated skill that encapsulates domain knowledge about the external tool.
 
-### Template: `skills/[tool]-integration/SKILL.md`
+### Template: `.claude/skills/[tool]-integration/SKILL.md`
 
 ```markdown
 ---

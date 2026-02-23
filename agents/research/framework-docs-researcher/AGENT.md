@@ -39,7 +39,7 @@ The spawning agent must provide:
    - Framework-specific knowledge files in `knowledge/` (if L3 exists)
    - Inline documentation in relevant source files
 
-2. **Check domain expertise skills.** Look in `skills/` for relevant domain expertise skills that may already contain the needed information. A skill costs ~500-2,000 tokens vs. ~5,000-15,000 for a web search.
+2. **Check domain expertise skills.** Look in `.claude/skills/` for relevant domain expertise skills that may already contain the needed information. A skill costs ~500-2,000 tokens vs. ~5,000-15,000 for a web search.
 
 3. **Search external documentation.** If local sources are insufficient, use web search targeting official documentation sites. Prefer:
    - Official documentation sites (e.g., nextjs.org/docs, docs.djangoproject.com)

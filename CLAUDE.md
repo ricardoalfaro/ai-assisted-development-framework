@@ -22,7 +22,7 @@ This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development 
 
 ## Available Commands
 
-Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
+Workflow commands implemented as skills at `.claude/skills/{name}/SKILL.md`:
 
 | Command | Purpose | Workflow |
 |---------|---------|----------|
@@ -37,7 +37,7 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 | `/checkpoint` | Create named save point | Anytime |
 | `/rewind` | Restore previous state | After errors |
 | `/abort` | Graceful workflow termination | When needed |
-| `/compound` | Capture learnings to knowledge base | Final workflow step |
+| `/compound` | Capture session learnings for future sessions | End of session or workflow |
 | `/metrics` | Full metrics dashboard | Anytime |
 | `/context-status` | Context utilization snapshot | Anytime |
 | `/debug` | System component inventory | Anytime |
@@ -87,7 +87,7 @@ Workflow commands implemented as skills at `skills/{name}/SKILL.md`:
 
 - **File naming:** kebab-case for all files and directories
 - **Rules:** Always-active constraints in `.claude/rules/`
-- **Skills:** On-demand expertise in `skills/{skill-name}/SKILL.md`
+- **Skills:** On-demand expertise in `.claude/skills/{skill-name}/SKILL.md`
 - **Agents:** Specialized sub-processes in `agents/{category}/{agent-name}/AGENT.md`
 - **Templates:** Output structures in `templates/`
 - **Specifications:** Feature specs in `specs/{feature}/`
@@ -116,6 +116,7 @@ Quality gates: `.claude/rules/quality-gates.md`
 - Use targeted file reads (specific files, line ranges), not entire directories
 - **75% utilization:** Suggest checkpoint, audit loaded components
 - **85% utilization:** Save state immediately, compact after saving
+- **End of session:** Run `/compound` to extract patterns, decisions, and fixes into `knowledge/` — the `knowledge-searcher` agent surfaces these in future sessions
 
 Full policy: `.claude/rules/context-budget.md`
 Model tiers: `.claude/rules/model-selection.md`
@@ -130,7 +131,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~136 lines
+- Keep this file under 200 lines -- currently at ~138 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file

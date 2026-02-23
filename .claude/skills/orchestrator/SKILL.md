@@ -171,7 +171,7 @@ Follow `.claude/rules/model-selection.md`:
 
 ### L3 Integration
 
-- **Error recovery:** When an orchestration pattern encounters a failure, the `error-recovery` skill provides recovery strategies. See `skills/error-recovery/SKILL.md` for fan-out, pipeline, and iterative failure handling guidance.
+- **Error recovery:** When an orchestration pattern encounters a failure, the `error-recovery` skill provides recovery strategies. See `.claude/skills/error-recovery/SKILL.md` for fan-out, pipeline, and iterative failure handling guidance.
 - **Knowledge search:** The `knowledge-searcher` agent can be included in fan-out research patterns alongside other research agents to check for prior art before starting new work.
 
 ### L6 Integration

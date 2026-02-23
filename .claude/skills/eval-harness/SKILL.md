@@ -144,4 +144,4 @@ Include a summary section listing any Warning or Critical metrics with suggested
 - The `/metrics` command invokes this skill for all 5 categories
 - Other commands (`/context-status`, `/diagnose`) may invoke specific category protocols
 - Full metric definitions and targets: `appendix/metrics-catalog.md`
-- Context estimation heuristic: `skills/context-manager/SKILL.md`
+- Context estimation heuristic: `.claude/skills/context-manager/SKILL.md`

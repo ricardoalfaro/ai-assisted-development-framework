@@ -38,7 +38,7 @@ List files in `.claude/rules/`:
 
 ### Step 4: Available Skills
 
-List directories in `skills/`:
+List directories in `.claude/skills/`:
 - Categorize as **Command-Skill** (user-invokable via `/name`) or **Utility Skill** (invoked by other components)
 - Command-Skills: `compound`, `context-status`, `debug`, `diagnose`, `logs`, `metrics`, `trace`, and L4 workflow commands
 - Utility Skills: `context-manager`, `error-recovery`, `eval-harness`, `orchestrator`, `reflection-loop`, `compound-docs`, `session-memory`, `human-checkpoint`

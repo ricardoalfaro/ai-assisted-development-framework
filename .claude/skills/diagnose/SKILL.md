@@ -95,7 +95,7 @@ Based on the root cause category, recommend actions using `error-recovery` skill
 3. **Prevention:** [how to avoid this in the future]
 
 ### Related Resources
-- Error recovery strategies: `skills/error-recovery/SKILL.md`
+- Error recovery strategies: `.claude/skills/error-recovery/SKILL.md`
 - [Relevant knowledge entry if found]
 ```
 

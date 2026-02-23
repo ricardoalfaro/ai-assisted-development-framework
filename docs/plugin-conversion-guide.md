@@ -15,7 +15,7 @@ To make it installable via `/plugin install` into other projects:
 | Aspect | Current State | Plugin Requirement | Gap |
 |--------|--------------|-------------------|-----|
 | `plugin.json` | name, version, description | Needs author, repository, license, keywords, explicit agent paths | Small update |
-| Skills | `skills/{name}/SKILL.md` | Same structure | None |
+| Skills | `.claude/skills/{name}/SKILL.md` | Same structure | None |
 | Agents | `agents/{category}/{name}/AGENT.md` (nested) | Needs explicit paths in manifest (nested dirs may not auto-discover) | Add paths to plugin.json |
 | Rules | `.claude/rules/*.md` | **Rules don't travel with plugins** -- project-level only | Need `/setup` skill |
 | CLAUDE.md | Project instructions at root | **CLAUDE.md doesn't travel with plugins** | Need `/setup` skill |
@@ -65,7 +65,7 @@ Move scripts from `.claude/hooks/` to `hooks/scripts/`.
 
 ### 3. Create `/setup` Command-Skill
 
-`skills/setup/SKILL.md` that bootstraps project config:
+`.claude/skills/setup/SKILL.md` that bootstraps project config:
 - Copy rule files to target `.claude/rules/`
 - Generate starter CLAUDE.md
 - Create `knowledge/` directory structure with index.md

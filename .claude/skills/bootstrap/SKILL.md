@@ -26,7 +26,7 @@ Copy the full framework into a target directory so it is ready for use with Clau
 | Hooks | `.claude/hooks/` | `.claude/hooks/` | 3 hook scripts |
 | Hook settings | `.claude/settings.json` | `.claude/settings.json` | Hook registrations |
 | CLAUDE.md | `CLAUDE.md` | `CLAUDE.md` | **Needs customization after copy** |
-| Skills | `skills/` | `skills/` | All skills including this one |
+| Skills | `.claude/skills/` | `.claude/skills/` | All skills including this one |
 | Agents | `agents/` | `agents/` | All agents by category |
 | Knowledge | `knowledge/` | `knowledge/` | Index + existing entries |
 | Templates | `templates/` | `templates/` | Output structure templates |
@@ -48,7 +48,7 @@ Copy the full framework into a target directory so it is ready for use with Clau
 
 2. **Locate the framework source**
    - The source is this project's root directory (where this skill lives)
-   - Resolve the framework root from this skill's location: `../../` from `skills/bootstrap/`
+   - Resolve the framework root from this skill's location: `../../../` from `.claude/skills/bootstrap/`
 
 3. **Copy all components**
    Run the following copy operations from the framework root to the target directory:
@@ -56,7 +56,6 @@ Copy the full framework into a target directory so it is ready for use with Clau
    cp -R .claude-plugin/ <target>/.claude-plugin/
    cp -R .claude/ <target>/.claude/
    cp CLAUDE.md <target>/CLAUDE.md
-   cp -R skills/ <target>/skills/
    cp -R agents/ <target>/agents/
    cp -R knowledge/ <target>/knowledge/
    cp -R templates/ <target>/templates/
@@ -86,7 +85,7 @@ Copy the full framework into a target directory so it is ready for use with Clau
 
 ## Safeguards
 
-- **Never overwrite without asking.** If the target has existing `.claude/`, `skills/`, or `CLAUDE.md`, warn the user and ask for confirmation before proceeding.
+- **Never overwrite without asking.** If the target has existing `.claude/` or `CLAUDE.md`, warn the user and ask for confirmation before proceeding.
 - **Never delete files in the target.** This is additive only — it copies framework files but never removes existing project files.
 - **Preserve existing .gitignore.** If the target has a `.gitignore`, do not overwrite it. Instead, suggest adding `.claude/memory/` to it if not already present.
 
