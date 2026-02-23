@@ -44,6 +44,8 @@ Workflow commands implemented as skills at `.claude/skills/{name}/SKILL.md`:
 | `/trace` | Decision history (current session) | Anytime |
 | `/logs` | Execution history (across sessions) | Anytime |
 | `/diagnose` | Failure analysis and recovery | After errors |
+| `/help-ai-assisted-dev` | Command reference and decision guide | Anytime |
+| `/start-development` | Guided walkthrough for new users | First time |
 
 **Workflows:**
 - Greenfield: `/specify` → `/clarify` → `/plan` → `/approve` → `/work` → `/review` → `/compound`
@@ -126,12 +128,13 @@ Model tiers: `.claude/rules/model-selection.md`
 | Command | Purpose |
 |---------|---------|
 | `/bootstrap <path>` | Copy the framework to a new project directory |
+| `/bootstrap --sync <path>` | Sync framework updates to an existing project |
 
-`/bootstrap` is **not a framework skill** -- it is a project-level utility for setting up the framework in other directories. It exists as a workaround because the framework is not yet a formal Claude Code plugin. When the project is converted to a distributable plugin (see `docs/plugin-conversion-guide.md`), `/bootstrap` will be replaced by a proper `/setup` skill within the plugin installation flow, and should be removed from this project.
+`/bootstrap` is **not a framework skill** -- it is a project-level utility for setting up and updating the framework in other directories. Sync mode updates skills, rules, hooks, agents, templates, and appendix while preserving project-specific files (CLAUDE.md, knowledge/, memory/). When the project is converted to a distributable plugin (see `docs/plugin-conversion-guide.md`), `/bootstrap` will be replaced by a proper `/setup` skill within the plugin installation flow.
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~138 lines
+- Keep this file under 200 lines -- currently at ~142 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file
