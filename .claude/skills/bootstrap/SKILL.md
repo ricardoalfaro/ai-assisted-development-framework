@@ -13,8 +13,9 @@ Copy the full framework to a new project, or sync framework updates to an existi
 ## Usage
 
 ```
-/bootstrap /path/to/target                  # Full copy (new project)
-/bootstrap --sync /path/to/target           # Sync updates (existing project)
+/bootstrap /path/to/target "My web app for managing recipes"   # Full copy with description
+/bootstrap /path/to/target                                      # Full copy (placeholder description)
+/bootstrap --sync /path/to/target                               # Sync updates (existing project)
 ```
 
 ## Modes
@@ -61,7 +62,7 @@ For **existing projects** that already have the framework. Updates only framewor
 | Rules | `.claude/rules/` | `.claude/rules/` | 4 rules |
 | Hooks | `.claude/hooks/` | `.claude/hooks/` | 3 hook scripts |
 | Hook settings | `.claude/settings.json` | `.claude/settings.json` | Hook registrations |
-| CLAUDE.md | `CLAUDE.md` | `CLAUDE.md` | **Needs customization after copy** |
+| CLAUDE.md | Generated from `templates/claude-md-template.md` | `CLAUDE.md` | Populated with user's project description |
 | Skills | `.claude/skills/` | `.claude/skills/` | All skills |
 | Agents | `agents/` | `agents/` | All agents by category |
 | Knowledge | `knowledge/` | `knowledge/` | Index + existing entries |
@@ -88,16 +89,20 @@ For **existing projects** that already have the framework. Updates only framewor
    - The source is this project's root directory
    - Resolve the framework root from this skill's location: `../../../` from `.claude/skills/bootstrap/`
 
-3. **Copy all components**
+3. **Copy components and generate CLAUDE.md**
    ```bash
    cp -R .claude-plugin/ <target>/.claude-plugin/
    cp -R .claude/ <target>/.claude/
-   cp CLAUDE.md <target>/CLAUDE.md
    cp -R agents/ <target>/agents/
    cp -R knowledge/ <target>/knowledge/
    cp -R templates/ <target>/templates/
    cp -R appendix/ <target>/appendix/
    ```
+   Then generate CLAUDE.md from the template:
+   - Read `templates/claude-md-template.md`
+   - Replace `{PROJECT_DESCRIPTION}` with the user's description argument
+   - If no description was provided, use `[TODO: Add your project description here]`
+   - Write the result to `<target>/CLAUDE.md`
 
 4. **Create memory directories**
    ```bash
@@ -107,10 +112,9 @@ For **existing projects** that already have the framework. Updates only framewor
 
 5. **Report results**
    List what was copied with a count of each component type.
-
-6. **Remind about CLAUDE.md**
-   > The CLAUDE.md has been copied but contains the generic framework description.
-   > Key sections to update: Project Overview, Architecture (L5 status), Conventions (stack-specific).
+   Include CLAUDE.md generation status:
+   - If description was provided: "CLAUDE.md generated with your project description."
+   - If no description: "CLAUDE.md generated with placeholder. Run `/bootstrap` again with a description or edit CLAUDE.md to fill in the `[TODO]` in Project Overview."
 
 ---
 
@@ -219,7 +223,7 @@ For **existing projects** that already have the framework. Updates only framewor
 
 ## After Bootstrap (Full Copy)
 
-1. **Customize CLAUDE.md** — Update project overview, stack, and conventions
+1. **Review CLAUDE.md** — Verify project description; complete `[TODO]` if placeholder was used
 2. **Implement L5** — Follow `appendix/integration-guide.md` for MCP integrations
 3. **Start working** — Use `/specify` (greenfield) or `/propose` (brownfield)
 

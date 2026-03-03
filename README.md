@@ -1,5 +1,7 @@
 # AI-Assisted Development Framework
 
+> [Versión en español](README.es.md)
+
 A comprehensive framework for building AI-powered engineering environments using the 7-Layer Architecture.
 
 ## Overview

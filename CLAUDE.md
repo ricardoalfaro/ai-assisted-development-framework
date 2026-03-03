@@ -128,7 +128,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 | Command | Purpose |
 |---------|---------|
-| `/bootstrap <path>` | Copy the framework to a new project directory |
+| `/bootstrap <path> "<description>"` | Copy the framework to a new project directory |
 | `/bootstrap --sync <path>` | Sync framework updates to an existing project |
 
 `/bootstrap` is **not a framework skill** -- it is a project-level utility for setting up and updating the framework in other directories. Sync mode updates skills, rules, hooks, agents, templates, and appendix while preserving project-specific files (CLAUDE.md, knowledge/, memory/). When the project is converted to a distributable plugin (see `docs/plugin-conversion-guide.md`), `/bootstrap` will be replaced by a proper `/setup` skill within the plugin installation flow.
