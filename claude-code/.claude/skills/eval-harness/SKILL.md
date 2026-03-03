@@ -96,7 +96,7 @@ Always report the fidelity level alongside each metric value. Never present an U
 
 ## Evaluation Patterns
 
-From `appendix/metrics-catalog.md`:
+From `../framework/appendix/metrics-catalog.md`:
 
 ### pass@k (At Least One Success)
 
@@ -116,7 +116,7 @@ Use when consistency is critical (e.g., "does the feature work every time?").
 
 ## Status Thresholds
 
-Each metric receives a status based on its value relative to targets defined in `appendix/metrics-catalog.md`:
+Each metric receives a status based on its value relative to targets defined in `../framework/appendix/metrics-catalog.md`:
 
 | Status | Meaning |
 |--------|---------|
@@ -137,11 +137,11 @@ When invoked, produce a structured report organized by category:
 | ...    | ...   | ...    | ...    | ...      |
 ```
 
-Include a summary section listing any Warning or Critical metrics with suggested actions from `appendix/metrics-catalog.md` "Red Flags and Actions" table.
+Include a summary section listing any Warning or Critical metrics with suggested actions from `../framework/appendix/metrics-catalog.md` "Red Flags and Actions" table.
 
 ## Integration
 
 - The `/metrics` command invokes this skill for all 5 categories
 - Other commands (`/context-status`, `/diagnose`) may invoke specific category protocols
-- Full metric definitions and targets: `appendix/metrics-catalog.md`
+- Full metric definitions and targets: `../framework/appendix/metrics-catalog.md`
 - Context estimation heuristic: `.claude/skills/context-manager/SKILL.md`

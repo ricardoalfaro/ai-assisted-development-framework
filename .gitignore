@@ -1,6 +1,7 @@
 # Claude Code local settings
 .claude/settings.local.json
-.claude/memory/
+claude-code/.claude/settings.local.json
+claude-code/.claude/memory/
 
 # OS files
 .DS_Store

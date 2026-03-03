@@ -45,7 +45,7 @@ Synthesize research results to inform the specification.
 
 ### Phase 3: Draft Specification
 
-Using `templates/spec-template.md` as the structure, create `specs/{feature-name}/spec.md`:
+Using `../framework/templates/spec-template.md` as the structure, create `specs/{feature-name}/spec.md`:
 
 1. Write the problem statement based on user input
 2. Draft user stories with acceptance criteria

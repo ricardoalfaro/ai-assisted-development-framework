@@ -13,24 +13,38 @@ Este framework proporciona un enfoque estructurado para construir entornos de de
 ## Estructura de Directorios
 
 ```
-ai-assisted-development-framework/
+framework/                                   # Este directorio
 ├── AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md    # Documento principal del framework
 ├── README.md                                # Versión en inglés
 ├── README.es.md                             # Este archivo
+├── CLAUDE.md                                # Contexto para usuarios de Claude Code
 ├── appendix/                                # Materiales de referencia
-│   ├── component-inventory.md              # Catálogo completo de componentes
 │   ├── constitutional-articles.md          # Artículos constitucionales de ejemplo
-│   ├── workflow-diagrams.md                # Representaciones visuales de flujos
 │   ├── metrics-catalog.md                  # Definiciones de métricas
 │   └── knowledge-templates.md              # Plantillas para captura de aprendizajes
-├── examples/                               # Ejemplos de implementación
-│   ├── claude-code/                        # Implementación para Claude Code
-│   ├── codex-cli/                          # Implementación para OpenAI Codex CLI
-│   ├── gemini-cli/                         # Implementación para Google Gemini CLI
-│   ├── qwen-cli/                           # Implementación para Alibaba Qwen CLI
-│   └── ollama/                             # Implementación para modelos locales
-└── diagrams/                               # Archivos fuente de diagramas
+├── docs/                                    # Profundización por capa
+│   ├── layer1-context-management.md
+│   ├── layer2-orchestration.md
+│   ├── layer3-memory-persistence.md
+│   ├── layer4-execution.md
+│   ├── layer6-compounding.md
+│   └── layer7-measurement.md
+├── templates/                               # Plantillas de estructura
+│   ├── spec-template.md
+│   ├── plan-template.md
+│   ├── tasks-template.md
+│   ├── proposal-template.md
+│   ├── constitution-template.md
+│   └── knowledge-template.md
+├── examples/                                # Ejemplos de implementación
+│   ├── codex-cli/                          # OpenAI Codex CLI
+│   ├── gemini-cli/                         # Google Gemini CLI
+│   ├── qwen-cli/                           # Alibaba Qwen CLI
+│   └── ollama/                             # Modelos locales
+└── diagrams/                                # Archivos fuente de diagramas
 ```
+
+> **Implementación para Claude Code:** Consulta `../claude-code/` para la implementación funcional con 24 skills, 21 agentes, 4 reglas y 3 hooks.
 
 ## Arquitectura de 7 Capas
 
@@ -55,9 +69,7 @@ ai-assisted-development-framework/
    - El Capítulo 3 cubre otras herramientas
 
 2. **Revisa el Apéndice**
-   - `component-inventory.md` — Qué componentes construir
    - `constitutional-articles.md` — Reglas de gobernanza de ejemplo
-   - `workflow-diagrams.md` — Representaciones visuales
    - `metrics-catalog.md` — Qué medir
    - `knowledge-templates.md` — Cómo capturar aprendizajes
 

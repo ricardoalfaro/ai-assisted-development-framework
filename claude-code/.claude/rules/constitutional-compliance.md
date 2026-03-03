@@ -4,7 +4,7 @@ Enforce constitutional articles throughout all work. This rule is always active.
 
 ## Articles Reference
 
-Full articles with rationale, enforcement, and exceptions: `appendix/constitutional-articles.md`
+Full articles with rationale, enforcement, and exceptions: `../framework/appendix/constitutional-articles.md`
 
 ## Enforcement Points
 
@@ -42,4 +42,4 @@ These articles produce P1 findings that block progress:
 
 ## Amendment
 
-Constitutional articles can be amended through the process defined in `appendix/constitutional-articles.md`. Amendments require explicit team consensus and version tracking.
+Constitutional articles can be amended through the process defined in `../framework/appendix/constitutional-articles.md`. Amendments require explicit team consensus and version tracking.

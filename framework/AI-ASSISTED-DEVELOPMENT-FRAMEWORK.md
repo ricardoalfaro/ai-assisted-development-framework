@@ -1326,9 +1326,7 @@ The following reference materials are provided as separate documents in the `app
 
 | Document | Description |
 |----------|-------------|
-| `appendix/component-inventory.md` | Complete list of all component types with descriptions |
 | `appendix/constitutional-articles.md` | Example constitutional articles |
-| `appendix/workflow-diagrams.md` | Detailed workflow diagrams |
 | `appendix/metrics-catalog.md` | Complete metrics definitions |
 | `appendix/knowledge-templates.md` | Templates for knowledge entries |
 

@@ -41,7 +41,7 @@ Spawn research agents in parallel:
 
 ### Step 3: Draft Plan
 
-Using `templates/plan-template.md`, create `specs/{feature-name}/plan.md`:
+Using `../framework/templates/plan-template.md`, create `specs/{feature-name}/plan.md`:
 
 1. Reference the spec (path and version)
 2. State the implementation goal
@@ -55,7 +55,7 @@ Using `templates/plan-template.md`, create `specs/{feature-name}/plan.md`:
 
 ### Step 4: Create Task Breakdown
 
-Using `templates/tasks-template.md`, create `specs/{feature-name}/tasks.md`:
+Using `../framework/templates/tasks-template.md`, create `specs/{feature-name}/tasks.md`:
 
 1. Break implementation into phases
 2. Create individual tasks with:

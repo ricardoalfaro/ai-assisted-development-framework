@@ -85,7 +85,7 @@ No alerts: "All metrics within acceptable ranges."
 
 ### Step 4: Suggest Actions
 
-For each alert, provide a suggested action from the "Red Flags and Actions" table in `appendix/metrics-catalog.md`:
+For each alert, provide a suggested action from the "Red Flags and Actions" table in `../framework/appendix/metrics-catalog.md`:
 
 | Red Flag | Action |
 |----------|--------|
@@ -106,7 +106,7 @@ End with a note on data quality:
 - Unavailable metrics: N (require instrumentation not yet in place)
 
 Note: Unavailable metrics will show real values when time-series data
-collection is implemented. See appendix/metrics-catalog.md for full
+collection is implemented. See ../framework/appendix/metrics-catalog.md for full
 metric definitions and collection methods.
 ```
 
@@ -122,6 +122,6 @@ This command has medium context impact:
 ## Integration
 
 - Invokes `eval-harness` skill for all metric collection
-- Full metric definitions and targets: `appendix/metrics-catalog.md`
-- Dashboard template reference: `appendix/metrics-catalog.md` "Metrics Dashboard Template"
+- Full metric definitions and targets: `../framework/appendix/metrics-catalog.md`
+- Dashboard template reference: `../framework/appendix/metrics-catalog.md` "Metrics Dashboard Template"
 - Context-specific metrics also available via `/context-status` (lighter command)

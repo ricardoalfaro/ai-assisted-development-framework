@@ -100,9 +100,9 @@ Present the following sections directly to the user:
 ```
 ## Learn More
 
-- Layer deep-dives: docs/layer1-context-management.md through docs/layer7-measurement.md
-- Constitutional articles: appendix/constitutional-articles.md
-- Metrics catalog: appendix/metrics-catalog.md
+- Layer deep-dives: ../framework/docs/layer1-context-management.md through ../framework/docs/layer7-measurement.md
+- Constitutional articles: ../framework/appendix/constitutional-articles.md
+- Metrics catalog: ../framework/appendix/metrics-catalog.md
 - Knowledge base: knowledge/index.md
 - Integration guide (for MCPs): appendix/integration-guide.md
 ```

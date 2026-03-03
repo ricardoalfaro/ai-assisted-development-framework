@@ -13,23 +13,37 @@ This framework provides a structured approach to building AI-assisted developmen
 ## Directory Structure
 
 ```
-ai-assisted-development-framework/
+framework/                                   # This directory
 ├── AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md    # Main framework document
 ├── README.md                                # This file
+├── CLAUDE.md                                # Context for Claude Code users
 ├── appendix/                                # Reference materials
-│   ├── component-inventory.md              # Complete component catalog
 │   ├── constitutional-articles.md          # Example constitutional articles
-│   ├── workflow-diagrams.md                # Visual workflow representations
 │   ├── metrics-catalog.md                  # Metrics definitions
 │   └── knowledge-templates.md              # Templates for knowledge capture
-├── examples/                               # Implementation examples
-│   ├── claude-code/                        # Claude Code implementation
-│   ├── codex-cli/                          # OpenAI Codex CLI implementation
-│   ├── gemini-cli/                         # Google Gemini CLI implementation
-│   ├── qwen-cli/                           # Alibaba Qwen CLI implementation
-│   └── ollama/                             # Local models implementation
-└── diagrams/                               # Source files for diagrams
+├── docs/                                    # Layer deep-dives
+│   ├── layer1-context-management.md
+│   ├── layer2-orchestration.md
+│   ├── layer3-memory-persistence.md
+│   ├── layer4-execution.md
+│   ├── layer6-compounding.md
+│   └── layer7-measurement.md
+├── templates/                               # Output structure templates
+│   ├── spec-template.md
+│   ├── plan-template.md
+│   ├── tasks-template.md
+│   ├── proposal-template.md
+│   ├── constitution-template.md
+│   └── knowledge-template.md
+├── examples/                                # Implementation examples
+│   ├── codex-cli/                          # OpenAI Codex CLI
+│   ├── gemini-cli/                         # Google Gemini CLI
+│   ├── qwen-cli/                           # Alibaba Qwen CLI
+│   └── ollama/                             # Local models
+└── diagrams/                                # Source files for diagrams
 ```
+
+> **Claude Code implementation:** See `../claude-code/` for the working implementation with 24 skills, 21 agents, 4 rules, and 3 hooks.
 
 ## The 7-Layer Architecture
 
@@ -54,9 +68,7 @@ ai-assisted-development-framework/
    - Chapter 3 covers other tools
 
 2. **Review the Appendix**
-   - `component-inventory.md` - What components to build
    - `constitutional-articles.md` - Example governance rules
-   - `workflow-diagrams.md` - Visual representations
    - `metrics-catalog.md` - What to measure
    - `knowledge-templates.md` - How to capture learnings
 

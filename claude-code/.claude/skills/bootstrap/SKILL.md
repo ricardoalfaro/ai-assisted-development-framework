@@ -18,6 +18,17 @@ Copy the full framework to a new project, or sync framework updates to an existi
 /bootstrap --sync /path/to/target                               # Sync updates (existing project)
 ```
 
+## Source Layout
+
+The framework is split across two sibling directories:
+
+| Source Directory | Contains |
+|-----------------|----------|
+| `claude-code/` (this directory) | Implementation: skills, rules, hooks, agents, knowledge, plugin manifest |
+| `../framework/` (sibling) | Reference: appendix, generic templates, framework document |
+
+Both sources are combined into a **flat structure** in the target project.
+
 ## Modes
 
 ### Full Copy (default)
@@ -66,8 +77,10 @@ For **existing projects** that already have the framework. Updates only framewor
 | Skills | `.claude/skills/` | `.claude/skills/` | All skills |
 | Agents | `agents/` | `agents/` | All agents by category |
 | Knowledge | `knowledge/` | `knowledge/` | Index + existing entries |
-| Templates | `templates/` | `templates/` | Output structure templates |
-| Appendix | `appendix/` | `appendix/` | Reference materials |
+| Templates (impl) | `templates/claude-md-template.md` | `templates/` | CLAUDE.md template |
+| Templates (generic) | `../framework/templates/` | `templates/` | 6 generic templates (spec, plan, tasks, proposal, constitution, knowledge) |
+| Appendix (impl) | `appendix/` | `appendix/` | Component inventory, workflow diagrams, integration guide |
+| Appendix (generic) | `../framework/appendix/` | `appendix/` | Constitutional articles, metrics catalog, knowledge templates |
 
 ## Full Copy -- What Gets Created (Empty)
 
@@ -85,19 +98,30 @@ For **existing projects** that already have the framework. Updates only framewor
    - Check if the target directory exists; if not, ask user if it should be created
    - Check if the target already has framework files; if so, warn about overwrite and ask for confirmation
 
-2. **Locate the framework source**
-   - The source is this project's root directory
-   - Resolve the framework root from this skill's location: `../../../` from `.claude/skills/bootstrap/`
+2. **Locate the framework sources**
+   - The implementation source is this project's root directory
+   - Resolve the implementation root from this skill's location: `../../../` from `.claude/skills/bootstrap/`
+   - The framework reference source is `../framework/` relative to the implementation root
 
-3. **Copy components and generate CLAUDE.md**
+3. **Copy components from both sources and generate CLAUDE.md**
+
+   From `claude-code/` (implementation):
    ```bash
    cp -R .claude-plugin/ <target>/.claude-plugin/
    cp -R .claude/ <target>/.claude/
    cp -R agents/ <target>/agents/
    cp -R knowledge/ <target>/knowledge/
-   cp -R templates/ <target>/templates/
    cp -R appendix/ <target>/appendix/
+   mkdir -p <target>/templates/
+   cp templates/claude-md-template.md <target>/templates/
    ```
+
+   From `../framework/` (generic reference):
+   ```bash
+   cp ../framework/appendix/*.md <target>/appendix/
+   cp ../framework/templates/*.md <target>/templates/
+   ```
+
    Then generate CLAUDE.md from the template:
    - Read `templates/claude-md-template.md`
    - Replace `{PROJECT_DESCRIPTION}` with the user's description argument
@@ -125,21 +149,26 @@ For **existing projects** that already have the framework. Updates only framewor
    - Verify the target already has the framework (check for `.claude/skills/` or `.claude/rules/`)
    - If no framework found, suggest using full copy instead
 
-2. **Locate the framework source**
-   - Same as full copy: resolve from this skill's location
+2. **Locate the framework sources**
+   - Same as full copy: resolve both `claude-code/` and `../framework/` sources
 
 3. **Pre-sync validation -- Compare source vs destination**
    Before overwriting, run a diff to understand what will change:
    ```bash
-   # Compare each framework component directory
-   diff -rq <source>/.claude/skills/  <target>/.claude/skills/
-   diff -rq <source>/.claude/rules/   <target>/.claude/rules/
-   diff -rq <source>/.claude/hooks/   <target>/.claude/hooks/
-   diff -q  <source>/.claude/settings.json <target>/.claude/settings.json
-   diff -rq <source>/agents/          <target>/agents/
-   diff -rq <source>/templates/       <target>/templates/
-   diff -rq <source>/appendix/        <target>/appendix/
-   diff -rq <source>/.claude-plugin/  <target>/.claude-plugin/
+   # From claude-code/ (implementation)
+   diff -rq <impl>/.claude/skills/  <target>/.claude/skills/
+   diff -rq <impl>/.claude/rules/   <target>/.claude/rules/
+   diff -rq <impl>/.claude/hooks/   <target>/.claude/hooks/
+   diff -q  <impl>/.claude/settings.json <target>/.claude/settings.json
+   diff -rq <impl>/agents/          <target>/agents/
+   diff -rq <impl>/.claude-plugin/  <target>/.claude-plugin/
+
+   # From claude-code/ (appendix, implementation-specific)
+   diff -rq <impl>/appendix/        <target>/appendix/
+
+   # From ../framework/ (generic reference)
+   diff -rq <framework>/templates/  <target>/templates/
+   diff -rq <framework>/appendix/   <target>/appendix/
    ```
 
    Present a validation report to the user:
@@ -171,28 +200,46 @@ For **existing projects** that already have the framework. Updates only framewor
 
 4. **Sync framework components only**
    Replace framework-owned directories while preserving project files:
+
+   From `claude-code/` (implementation):
    ```bash
    rm -rf <target>/.claude/skills/ && cp -R .claude/skills/ <target>/.claude/skills/
    rm -rf <target>/.claude/rules/ && cp -R .claude/rules/ <target>/.claude/rules/
    rm -rf <target>/.claude/hooks/ && cp -R .claude/hooks/ <target>/.claude/hooks/
    cp .claude/settings.json <target>/.claude/settings.json
    rm -rf <target>/agents/ && cp -R agents/ <target>/agents/
-   rm -rf <target>/templates/ && cp -R templates/ <target>/templates/
-   rm -rf <target>/appendix/ && cp -R appendix/ <target>/appendix/
    rm -rf <target>/.claude-plugin/ && cp -R .claude-plugin/ <target>/.claude-plugin/
    ```
 
-5. **Post-sync validation -- Verify the sync**
-   After copying, re-run the same diff to confirm source and destination now match:
+   From `claude-code/` (appendix, implementation-specific):
    ```bash
-   diff -rq <source>/.claude/skills/  <target>/.claude/skills/
-   diff -rq <source>/.claude/rules/   <target>/.claude/rules/
-   diff -rq <source>/.claude/hooks/   <target>/.claude/hooks/
-   diff -q  <source>/.claude/settings.json <target>/.claude/settings.json
-   diff -rq <source>/agents/          <target>/agents/
-   diff -rq <source>/templates/       <target>/templates/
-   diff -rq <source>/appendix/        <target>/appendix/
-   diff -rq <source>/.claude-plugin/  <target>/.claude-plugin/
+   rm -rf <target>/appendix/ && cp -R appendix/ <target>/appendix/
+   ```
+
+   From `../framework/` (generic reference):
+   ```bash
+   rm -rf <target>/templates/ && mkdir -p <target>/templates/
+   cp templates/claude-md-template.md <target>/templates/
+   cp ../framework/templates/*.md <target>/templates/
+   cp ../framework/appendix/*.md <target>/appendix/
+   ```
+
+5. **Post-sync validation -- Verify the sync**
+   After copying, re-run the same diffs to confirm source and destination now match:
+   ```bash
+   diff -rq <impl>/.claude/skills/  <target>/.claude/skills/
+   diff -rq <impl>/.claude/rules/   <target>/.claude/rules/
+   diff -rq <impl>/.claude/hooks/   <target>/.claude/hooks/
+   diff -q  <impl>/.claude/settings.json <target>/.claude/settings.json
+   diff -rq <impl>/agents/          <target>/agents/
+   diff -rq <impl>/.claude-plugin/  <target>/.claude-plugin/
+
+   # From claude-code/ (appendix, implementation-specific)
+   diff -rq <impl>/appendix/        <target>/appendix/
+
+   # From ../framework/ (generic reference)
+   diff -rq <framework>/templates/  <target>/templates/
+   diff -rq <framework>/appendix/   <target>/appendix/
    ```
 
    If any differences remain, report them as warnings. Otherwise confirm:

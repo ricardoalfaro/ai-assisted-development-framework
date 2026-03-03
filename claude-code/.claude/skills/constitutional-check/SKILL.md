@@ -73,7 +73,7 @@ For each article checked:
 
 ## Article Reference
 
-Full article definitions with rationale, enforcement, exceptions: `appendix/constitutional-articles.md`
+Full article definitions with rationale, enforcement, exceptions: `../framework/appendix/constitutional-articles.md`
 
 ## L1 Integration
 

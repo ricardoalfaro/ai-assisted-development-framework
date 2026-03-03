@@ -1,11 +1,14 @@
-# 7-Layer AI-Assisted Development Framework
+# 7-Layer AI-Assisted Development Framework -- Claude Code Implementation
+
+> This is the Claude Code implementation of the [7-Layer AI-Assisted Development Framework](../framework/AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md).
+> Generic framework docs are in `../framework/`.
 
 ## Project Overview
 
 This is a Claude Code plugin implementing the **7-Layer AI-Assisted Development Framework** -- a structured system that transforms AI assistants from stateless tools into compounding engineering systems.
 
 - **Current state:** Layers 1-4, 6-7 complete (all layers implemented; L5 skipped -- project-specific)
-- **Full framework:** See `AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
+- **Full framework:** See `../framework/AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md`
 - **Plugin version:** 0.6.0
 
 ## Architecture
@@ -92,12 +95,12 @@ Workflow commands implemented as skills at `.claude/skills/{name}/SKILL.md`:
 - **Rules:** Always-active constraints in `.claude/rules/`
 - **Skills:** On-demand expertise in `.claude/skills/{skill-name}/SKILL.md`
 - **Agents:** Specialized sub-processes in `agents/{category}/{agent-name}/AGENT.md`
-- **Templates:** Output structures in `templates/`
+- **Templates:** Output structures in `templates/` (implementation) and `../framework/templates/` (generic)
 - **Specifications:** Feature specs in `specs/{feature}/`
 - **Hooks:** Event-triggered scripts in `.claude/hooks/`
 - **Knowledge:** Captured learnings in `knowledge/`
 - **Memory:** Local session state in `.claude/memory/` (gitignored)
-- **Appendix:** Reference materials in `appendix/`
+- **Appendix:** Reference materials in `appendix/` (implementation) and `../framework/appendix/` (generic)
 
 ## Constitutional Summary
 
@@ -108,7 +111,7 @@ Ten articles govern all work. Four core principles with awareness here; full enf
 3. **Simplicity (III):** Choose the simplest solution that works; no premature abstraction
 4. **Security (V):** OWASP Top 10 compliance required
 
-Full articles (I-X): `appendix/constitutional-articles.md`
+Full articles (I-X): `../framework/appendix/constitutional-articles.md`
 Enforcement: `.claude/rules/constitutional-compliance.md`
 Quality gates: `.claude/rules/quality-gates.md`
 
@@ -135,7 +138,7 @@ Model tiers: `.claude/rules/model-selection.md`
 
 ## Meta-Rules
 
-- Keep this file under 200 lines -- currently at ~142 lines
+- Keep this file under 200 lines -- currently at ~148 lines
 - Link to detailed docs rather than embedding content
 - Do not add content to this file without being asked
 - When in doubt, create a new rule or skill rather than expanding this file

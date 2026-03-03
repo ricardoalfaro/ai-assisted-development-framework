@@ -1,5 +1,7 @@
 # Implementation Log
 
+> **Note:** Path references in this log reflect the original flat directory structure before the framework/claude-code separation. Generic framework files (appendix/, docs/layer*, templates/) are now in `../framework/`.
+
 ## Layer 1: Context Management
 
 ### Session Info

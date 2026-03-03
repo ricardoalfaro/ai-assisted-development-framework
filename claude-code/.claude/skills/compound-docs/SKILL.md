@@ -21,7 +21,7 @@ For each confirmed candidate:
 
 ### Step 1: Select Template
 
-Based on the candidate's category, use the corresponding template from `appendix/knowledge-templates.md`:
+Based on the candidate's category, use the corresponding template from `../framework/appendix/knowledge-templates.md`:
 
 | Category | Template | Directory |
 |----------|----------|-----------|
@@ -34,7 +34,7 @@ Based on the candidate's category, use the corresponding template from `appendix
 
 ### Step 2: Determine File Path
 
-Follow the naming convention from `appendix/knowledge-templates.md`:
+Follow the naming convention from `../framework/appendix/knowledge-templates.md`:
 
 ```
 knowledge/patterns/{subcategory}/{descriptive-name}.md
@@ -96,7 +96,7 @@ For candidates where:
 - The user says "capture but don't expand" or "quick capture"
 - Confidence is Low and the user still wants to capture
 
-Use the Quick Capture template from `appendix/knowledge-templates.md`. This creates a minimal entry with a `[TODO: expand]` marker. Add to the "Needs Expansion" section of the index.
+Use the Quick Capture template from `../framework/appendix/knowledge-templates.md`. This creates a minimal entry with a `[TODO: expand]` marker. Add to the "Needs Expansion" section of the index.
 
 ## Output
 
@@ -108,6 +108,6 @@ After writing all entries, report:
 ## Integration
 
 - The `/compound` command invokes this skill at Step 4
-- Templates are defined in `appendix/knowledge-templates.md` (5 category templates + Quick Capture)
-- The common template at `templates/knowledge-template.md` provides a simplified reference
+- Templates are defined in `../framework/appendix/knowledge-templates.md` (5 category templates + Quick Capture)
+- The common template at `../framework/templates/knowledge-template.md` provides a simplified reference
 - The `knowledge-searcher` agent (L3) will find these entries in future sessions

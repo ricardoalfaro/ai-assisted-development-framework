@@ -46,7 +46,7 @@ Create the change directory: `changes/{change-name}/`
 
 ### Step 4: Draft Proposal
 
-Using `templates/proposal-template.md`, create `changes/{change-name}/proposal.md`:
+Using `../framework/templates/proposal-template.md`, create `changes/{change-name}/proposal.md`:
 
 1. Describe the proposed change and motivation
 2. Define the problem with the current system
