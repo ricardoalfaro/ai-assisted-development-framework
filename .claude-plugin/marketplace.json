@@ -1,0 +1,23 @@
+{
+  "name": "ai-dev-framework",
+  "owner": {
+    "name": "alt_FWD"
+  },
+  "metadata": {
+    "description": "7-Layer AI-Assisted Development Framework for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-dev-framework",
+      "source": "./claude-code-plugin",
+      "description": "7-Layer AI-Assisted Development Framework - Context, Orchestration, Memory, Execution, Compounding, and Measurement",
+      "version": "1.0.0",
+      "author": {
+        "name": "alt_FWD"
+      },
+      "license": "MIT",
+      "keywords": ["framework", "ai-development", "orchestration", "compounding", "claude-code"]
+    }
+  ]
+}

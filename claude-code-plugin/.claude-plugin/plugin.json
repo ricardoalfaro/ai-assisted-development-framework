@@ -1,0 +1,13 @@
+{
+  "name": "ai-dev-framework",
+  "version": "1.0.0",
+  "description": "7-Layer AI-Assisted Development Framework - Context (L1) + Orchestration (L2) + Memory (L3) + Execution (L4) + Compounding (L6) + Measurement (L7)",
+  "author": {
+    "name": "alt_FWD",
+    "url": "https://github.com/alt-fwd"
+  },
+  "repository": "https://github.com/alt-fwd/ai-assisted-development-framework",
+  "license": "MIT",
+  "keywords": ["framework", "ai-development", "orchestration", "compounding", "claude-code"],
+  "hooks": "./hooks/hooks.json"
+}
