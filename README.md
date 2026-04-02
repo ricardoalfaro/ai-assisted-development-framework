@@ -77,7 +77,7 @@ Best for: **Developing the framework itself**, or if you want the framework file
 
 ```bash
 # Clone the repository
-git clone https://github.com/alt-fwd/ai-assisted-development-framework.git
+git clone https://github.com/rodhappi/ai-assisted-development-framework.git
 
 # Open the claude-code directory as your project in Claude Code
 cd ai-assisted-development-framework/claude-code
