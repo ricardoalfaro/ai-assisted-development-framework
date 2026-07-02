@@ -7,8 +7,7 @@ Esta carpeta contiene la version practica del framework para usar con Codex.
 Dentro de tu proyecto:
 
 ```bash
-mkdir -p .codex specs knowledge/decisions knowledge/patterns knowledge/fixes
-cp /path/to/ai-assisted-development-framework/codex/context-template.md .codex/context.md
+/path/to/ai-assisted-development-framework/codex/init-project.sh .
 ```
 
 Despues edita `.codex/context.md` con:
@@ -18,6 +17,18 @@ Despues edita `.codex/context.md` con:
 - comandos de instalacion, test, lint y build
 - convenciones del codigo
 - riesgos que Codex debe cuidar
+
+El script crea:
+
+```text
+.codex/context.md
+specs/
+knowledge/decisions/
+knowledge/patterns/
+knowledge/fixes/
+```
+
+Si `.codex/context.md` ya existe, no lo sobreescribe. Usa `--force` solo cuando quieras regenerarlo desde la plantilla.
 
 ## Modo De Trabajo
 

@@ -37,6 +37,7 @@ Captura aprendizajes con codex/prompts/learn.md.
 ```text
 codex/
   README.md
+  init-project.sh
   operating-model.md
   context-template.md
   prompts/
@@ -50,8 +51,13 @@ scripts/
 
 ## Como Adoptarlo
 
-1. Copia `codex/context-template.md` a tu proyecto como `.codex/context.md`.
-2. Crea `specs/` y `knowledge/`.
+1. Ejecuta el inicializador desde este fork:
+
+```bash
+/path/to/ai-assisted-development-framework/codex/init-project.sh /path/to/your/project
+```
+
+2. El script crea `.codex/context.md`, `specs/` y `knowledge/`.
 3. Completa comandos, stack, convenciones y riesgos en `.codex/context.md`.
 4. Para features medianas, trabaja dentro de `specs/<feature>/`.
 5. Guarda decisiones y aprendizajes en `knowledge/`.

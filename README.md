@@ -27,6 +27,7 @@ Eso reduce re-trabajo, deuda tecnica y decisiones perdidas entre sesiones.
 ```text
 codex/
   README.md                 Guia practica para usar esta version
+  init-project.sh           Inicializador para proyectos Codex-first
   operating-model.md        Como debe colaborar Codex en un proyecto
   context-template.md       Plantilla de contexto inicial del proyecto
   prompts/                  Prompts reutilizables por fase
@@ -74,8 +75,13 @@ Captura aprendizajes con codex/prompts/learn.md.
 
 ## Como Adoptarlo En Un Proyecto
 
-1. Copia `codex/context-template.md` a tu proyecto como `.codex/context.md`.
-2. Crea estas carpetas en el proyecto:
+1. Ejecuta el inicializador desde este fork:
+
+```bash
+/path/to/ai-assisted-development-framework/codex/init-project.sh /path/to/your/project
+```
+
+2. El script crea esta estructura:
 
 ```text
 .codex/
@@ -86,9 +92,10 @@ knowledge/
   fixes/
 ```
 
-3. Pide a Codex que lea `.codex/context.md` antes de trabajar.
-4. Para cada feature mediana, crea una carpeta en `specs/<feature>/`.
-5. Guarda decisiones y aprendizajes utiles en `knowledge/`.
+3. Completa `.codex/context.md` con stack, comandos, convenciones y riesgos.
+4. Pide a Codex que lea `.codex/context.md` antes de trabajar.
+5. Para cada feature mediana, crea una carpeta en `specs/<feature>/`.
+6. Guarda decisiones y aprendizajes utiles en `knowledge/`.
 
 ## Relacion Con El Upstream
 
