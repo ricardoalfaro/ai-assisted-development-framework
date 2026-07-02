@@ -1,211 +1,105 @@
-# AI-Assisted Development Framework
+# Codex-First AI-Assisted Development Framework
 
-> [Version en espanol](README.es.md)
+Fork personal de `rodhappi/ai-assisted-development-framework`, ajustado para trabajar con Codex como copiloto principal de desarrollo.
 
-A structured system that transforms AI coding assistants from stateless tools into **compounding engineering systems** — where each unit of work makes subsequent work easier.
+El objetivo no es copiar la implementacion de Claude Code comando por comando. El objetivo es conservar lo valioso del framework original: contexto persistente, especificaciones, planes, tareas pequenas, tests, revision y memoria del proyecto.
 
-Built on a 7-Layer Architecture that works with any AI coding tool. Includes a complete Claude Code implementation with 33 skills, 21 agents, 4 rules, and 3 hooks.
+## Para Que Sirve
 
-## Repository Structure
+Este framework ayuda a que Codex trabaje como parte de un sistema de ingenieria, no como una conversacion suelta.
 
-```
-├── framework/              # Generic, tool-agnostic framework
-├── claude-code/            # Claude Code implementation (development source)
-├── claude-code-plugin/     # Distributable Claude Code plugin (built output)
-└── scripts/                # Build tooling
-```
+En vez de pedir:
 
-## The 7-Layer Architecture
-
-| Layer | Name | Purpose |
-|-------|------|---------|
-| L1 | Context | Manage what the AI knows at any moment |
-| L2 | Orchestration | Coordinate multiple agents and tasks |
-| L3 | Memory | Persist state across sessions |
-| L4 | Execution | Govern workflows and quality gates |
-| L5 | Integration | Connect to external tools (project-specific) |
-| L6 | Compounding | Learn from work, improve over time |
-| L7 | Measurement | Track, evaluate, and optimize effectiveness |
-
-These are infrastructure layers, not sequential steps — all active layers operate simultaneously.
-
----
-
-## Installation
-
-There are two ways to use the Claude Code implementation:
-
-### Option A: Install as a Claude Code Plugin (Recommended)
-
-Best for: **Adding the framework to an existing project** without copying files into your repo.
-
-```bash
-# Step 1: Register the repo as a local marketplace
-claude plugin marketplace add /path/to/ai-assisted-development-framework
-
-# Step 2: Install the plugin by name (see scopes below)
-claude plugin install ai-dev-framework
-
-# Step 3: Inside your project, run setup to bootstrap config
-/setup "My project description here"
+```text
+Hazme esta feature
 ```
 
-**Installation scopes:** By default, the plugin installs at `user` scope — available in **all projects and directories**. Use `--scope` to limit where it applies:
+se trabaja asi:
 
-| Scope | Flag | Effect |
-|-------|------|--------|
-| `user` | (default) | Available in all projects on your machine |
-| `project` | `--scope project` | Only this project, shared with team via `.claude/settings.json` |
-| `local` | `--scope local` | Only this project, just for you (gitignored) |
-
-```bash
-# Example: install only for the current project
-claude plugin install ai-dev-framework --scope project
+```text
+brief -> spec -> plan -> tasks -> work -> review -> learnings
 ```
 
-`/setup` creates the non-portable components in your project:
-- `.claude/rules/` — 4 rule files (context budget, model selection, quality gates, constitutional compliance)
-- `CLAUDE.md` — Project-specific instructions generated from a template
-- `knowledge/` — Directory structure for captured learnings
-- `.claude/memory/` — Local session state directories
+Eso reduce re-trabajo, deuda tecnica y decisiones perdidas entre sesiones.
 
-Skills, agents, hooks, templates, and reference docs are already available through the plugin — they don't need to be copied.
+## Estructura
 
-### Option B: Clone and Use `claude-code/` Directly
+```text
+codex/
+  README.md                 Guia practica para usar esta version
+  operating-model.md        Como debe colaborar Codex en un proyecto
+  context-template.md       Plantilla de contexto inicial del proyecto
+  prompts/                  Prompts reutilizables por fase
+  templates/                Plantillas de spec, plan, tasks y aprendizajes
 
-Best for: **Developing the framework itself**, or if you want the framework files committed into your repo.
-
-```bash
-# Clone the repository
-git clone https://github.com/rodhappi/ai-assisted-development-framework.git
-
-# Open the claude-code directory as your project in Claude Code
-cd ai-assisted-development-framework/claude-code
-
-# Use /bootstrap to copy the framework into a new project
-/bootstrap /path/to/my-project "My project description here"
-
-# Or sync updates to an existing project
-/bootstrap --sync /path/to/my-project
+framework/                  Documentacion agnostica del proyecto original
+claude-code/                Implementacion original para Claude Code
+claude-code-plugin/         Build original del plugin Claude Code
+scripts/                    Scripts originales del framework
 ```
 
-`/bootstrap` copies the full framework (skills, rules, hooks, agents, templates, appendix, knowledge base) into the target directory and generates a project CLAUDE.md.
+## Flujo Recomendado
 
----
+### Feature Nueva
 
-## Getting Started
-
-After installation, these commands will orient you:
-
-| Command | When to Use |
-|---------|-------------|
-| `/start-development` | First time — guided walkthrough of the framework |
-| `/update-me` | Returning to a project — shows where you left off |
-| `/help-ai-assisted-dev` | Anytime — command reference and decision guide |
-
-## Workflows
-
-### Greenfield (New Feature)
-
-```
-/specify → /clarify → /plan → /approve → /work → /review → /compound
+```text
+/codex-spec -> /codex-plan -> /codex-work -> /codex-review -> /codex-learn
 ```
 
-1. **`/specify`** — Create a feature specification with automated quality checks
-2. **`/clarify`** — Resolve ambiguities and `[NEEDS CLARIFICATION]` markers
-3. **`/plan`** — Generate an implementation plan with task breakdown
-4. **`/approve`** — Human-in-the-loop approval before implementation
-5. **`/work`** — Execute implementation (test-first, one task at a time)
-6. **`/review`** — Multi-agent code review (security, performance, accessibility, compliance)
-7. **`/compound`** — Capture learnings into the knowledge base
+En Codex Desktop esto se traduce en mensajes naturales:
 
-### Brownfield (Modify Existing)
-
-```
-/propose → /clarify → /plan → /approve → /work → /review → /archive → /compound
+```text
+Usa codex/prompts/specify.md para preparar la spec de ...
+Usa codex/prompts/plan.md para convertir la spec en plan y tareas.
+Trabaja la siguiente tarea siguiendo codex/prompts/work.md.
+Revisa estos cambios con codex/prompts/review.md.
+Captura aprendizajes con codex/prompts/learn.md.
 ```
 
-Starts with `/propose` (change proposal with impact analysis) and ends with `/archive` (merges changes back to source specs).
+### Cambio En Proyecto Existente
 
-## All Commands
-
-| Command | Purpose |
-|---------|---------|
-| **Workflow** | |
-| `/specify` | Create feature specification |
-| `/propose` | Create change proposal for existing system |
-| `/clarify` | Resolve spec ambiguities |
-| `/plan` | Create implementation plan |
-| `/approve` | Human-in-the-loop approval |
-| `/work` | Execute implementation |
-| `/review` | Multi-agent code review |
-| `/archive` | Merge changes to source specs |
-| `/compound` | Capture session learnings |
-| **State Management** | |
-| `/checkpoint` | Create named save point |
-| `/rewind` | Restore previous state |
-| `/abort` | Graceful workflow termination |
-| **Diagnostics** | |
-| `/context-status` | Context window utilization |
-| `/metrics` | Full metrics dashboard |
-| `/debug` | System component inventory |
-| `/trace` | Decision history (current session) |
-| `/logs` | Execution history (across sessions) |
-| `/diagnose` | Failure analysis and recovery |
-| **Help** | |
-| `/help-ai-assisted-dev` | Command reference |
-| `/start-development` | Guided first-time walkthrough |
-| `/update-me` | Session orientation for returning users |
-
-## Agents
-
-21 specialized agents organized by category:
-
-| Category | Agents | Model |
-|----------|--------|-------|
-| Research (5) | repo-analyst, best-practices-researcher, framework-docs-researcher, git-history-analyzer, knowledge-searcher | haiku |
-| Orchestration (3) | fan-out-coordinator, pipeline-orchestrator, iterative-retriever | haiku |
-| Specification (4) | clarity-checker, completeness-auditor, consistency-validator, testability-reviewer | haiku |
-| Review (9) | security-sentinel, constitutional-checker, data-integrity-guardian (sonnet); performance-oracle, accessibility-guardian, spec-compliance-reviewer, code-simplicity-reviewer, architecture-strategist, pattern-recognition-specialist (haiku) |
-
-## Constitutional Governance
-
-Ten articles govern all work. The four core principles:
-
-1. **Spec-First (Article I)** — No implementation without an approved specification
-2. **Test-First (Article II)** — Tests written and failing before implementation code
-3. **Simplicity (Article III)** — Choose the simplest solution that works
-4. **Security (Article V)** — OWASP Top 10 compliance required
-
-Quality gates enforce these at phase transitions. P1 (critical) findings block progress.
-
----
-
-## For Framework Developers
-
-The `claude-code-plugin/` directory is a **build artifact** — do not edit it directly.
-
-```bash
-# Edit sources in claude-code/ or framework/, then rebuild
-./scripts/build-plugin.sh
+```text
+/codex-propose -> /codex-plan -> /codex-work -> /codex-review -> /codex-learn
 ```
 
-The build script assembles the plugin from three sources:
-- `claude-code/` — skills, agents, hooks, appendix, templates
-- `framework/` — appendix, templates, docs (layer deep-dives)
-- `scripts/plugin-sources/` — plugin-specific files (plugin.json, hooks.json, `/setup` skill, CLAUDE.md)
+## Principios
 
-It resolves all `../framework/` references to local paths so the plugin is fully self-contained.
+1. Spec antes de codigo cuando el cambio no sea trivial.
+2. Plan antes de tocar multiples archivos.
+3. Una tarea activa a la vez.
+4. Tests o verificacion concreta antes de cerrar.
+5. Revision de seguridad, simplicidad y regresiones.
+6. Aprendizajes persistidos en `knowledge/`.
+7. Menos ceremonia para tareas pequenas; mas rigor para cambios con riesgo.
 
-## Framework Documentation
+## Como Adoptarlo En Un Proyecto
 
-For the tool-agnostic framework theory and implementation guides for other tools:
+1. Copia `codex/context-template.md` a tu proyecto como `.codex/context.md`.
+2. Crea estas carpetas en el proyecto:
 
-- [Framework Overview](framework/AI-ASSISTED-DEVELOPMENT-FRAMEWORK.md) — Full framework document (3 chapters)
-- [Layer Deep-Dives](framework/docs/) — Detailed docs for each layer
-- [Constitutional Articles](framework/appendix/constitutional-articles.md) — Full governance rules
-- [Examples](framework/examples/) — Implementation starters for Codex CLI, Gemini CLI, Qwen CLI, and Ollama
+```text
+.codex/
+specs/
+knowledge/
+  decisions/
+  patterns/
+  fixes/
+```
 
-## License
+3. Pide a Codex que lea `.codex/context.md` antes de trabajar.
+4. Para cada feature mediana, crea una carpeta en `specs/<feature>/`.
+5. Guarda decisiones y aprendizajes utiles en `knowledge/`.
 
-MIT
+## Relacion Con El Upstream
+
+El upstream original sigue siendo:
+
+```text
+https://github.com/rodhappi/ai-assisted-development-framework
+```
+
+Este fork mantiene la teoria y la implementacion Claude como referencia, pero desarrolla una experiencia Codex-first encima.
+
+## Licencia
+
+MIT, igual que el proyecto original.
